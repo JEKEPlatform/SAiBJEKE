@@ -1,0 +1,4009 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+	<title>SAiB - Entertainment, Short Dramas & Live TV Platform</title>
+	<meta name="description" content="Watch movies, series, animation, vertical short dramas and 24/7 live TV online on SAiB">
+	<meta name="theme-color" content="#000000">
+	
+	<!-- Anti-Caching HTTP Headers via Meta Tags -->
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
+	
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	
+	<!-- External Scripts -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+	<style>
+		:root {
+			--primary: #FFFFFF;
+			--primary-hover: #E4E4E7;
+			--accent-rose: #F43F5E;
+			--bg-dark: #050507;
+			--ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+			--ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+			--safe-bottom: env(safe-area-inset-bottom, 0px);
+			--safe-top: env(safe-area-inset-top, 0px);
+			--safe-left: env(safe-area-inset-left, 0px);
+			--safe-right: env(safe-area-inset-right, 0px);
+		}
+
+		* {
+			-webkit-tap-highlight-color: transparent;
+			box-sizing: border-box;
+		}
+
+		html, body {
+			height: 100%;
+			width: 100%;
+			margin: 0;
+			padding: 0;
+			background-color: var(--bg-dark);
+			color: #ffffff;
+			font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			user-select: none;
+			-webkit-user-select: none;
+		}
+
+		/* Ambient Background Glow */
+		body::before {
+			content: '';
+			position: fixed;
+			top: -20%;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 90vw;
+			height: 45vh;
+			background: radial-gradient(ellipse at center, rgba(244, 63, 94, 0.06) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 75%);
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		img {
+			-webkit-user-drag: none;
+			user-drag: none;
+		}
+
+		/* Custom Scrollbar */
+		.custom-scrollbar::-webkit-scrollbar {
+			width: 5px;
+			height: 5px;
+		}
+		.custom-scrollbar::-webkit-scrollbar-track {
+			background: transparent;
+		}
+		.custom-scrollbar::-webkit-scrollbar-thumb {
+			background: rgba(255, 255, 255, 0.14);
+			border-radius: 9999px;
+			transition: background 0.3s var(--ease-out-smooth);
+		}
+		.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+			background: rgba(255, 255, 255, 0.32);
+		}
+		.no-scrollbar::-webkit-scrollbar {
+			display: none;
+		}
+		.no-scrollbar {
+			-ms-overflow-style: none;
+			scrollbar-width: none;
+		}
+
+		/* Premium Glass Panels */
+		.glass-panel {
+			background: rgba(14, 14, 18, 0.78);
+			backdrop-filter: blur(28px) saturate(180%);
+			-webkit-backdrop-filter: blur(28px) saturate(180%);
+			border: 1px solid rgba(255, 255, 255, 0.09);
+			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+		}
+
+		.glass-header {
+			background: rgba(5, 5, 7, 0.72);
+			backdrop-filter: blur(32px) saturate(200%);
+			-webkit-backdrop-filter: blur(32px) saturate(200%);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+			transition: background-color 0.4s var(--ease-out-smooth), border-color 0.4s var(--ease-out-smooth), box-shadow 0.4s var(--ease-out-smooth);
+		}
+		.glass-header.scrolled {
+			background: rgba(5, 5, 7, 0.92);
+			border-bottom-color: rgba(255, 255, 255, 0.12);
+			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+		}
+
+		.glass-card-tv {
+			background: linear-gradient(145deg, rgba(22, 22, 27, 0.88) 0%, rgba(13, 13, 16, 0.92) 100%);
+			backdrop-filter: blur(16px);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+			transition: all 0.3s var(--ease-out-smooth);
+		}
+		.glass-card-tv:hover {
+			background: linear-gradient(145deg, rgba(32, 32, 39, 0.95) 0%, rgba(18, 18, 22, 0.98) 100%);
+			border-color: rgba(255, 255, 255, 0.24);
+			box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+			transform: translateY(-3px);
+		}
+
+		/* Card Hover & Poster Play Overlay */
+		.card-hover {
+			transition: transform 0.38s var(--ease-out-smooth), box-shadow 0.38s var(--ease-out-smooth), border-color 0.38s var(--ease-out-smooth);
+			will-change: transform;
+		}
+		.card-hover:hover {
+			transform: translateY(-5px);
+			border-color: rgba(255, 255, 255, 0.28) !important;
+			box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+		}
+		.card-hover:active {
+			transform: scale(0.97);
+			transition: transform 0.1s ease;
+		}
+
+		/* Hero Slider Transitions & Ken Burns Zoom */
+		.slide-item {
+			transition: opacity 1s var(--ease-out-smooth), transform 1.2s var(--ease-out-smooth);
+			will-change: opacity, transform;
+			transform: scale(1.03);
+		}
+		.slide-item.opacity-100 {
+			transform: scale(1);
+		}
+		.slide-item.opacity-100 img {
+			animation: ken-burns 14s ease-out forwards;
+		}
+		@keyframes ken-burns {
+			0% { transform: scale(1); }
+			100% { transform: scale(1.07); }
+		}
+
+		/* Modal Display */
+		.modal-animated {
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			transition: opacity 0.32s var(--ease-out-smooth), visibility 0.32s var(--ease-out-smooth);
+		}
+		.modal-animated.active {
+			opacity: 1;
+			visibility: visible;
+			pointer-events: auto;
+		}
+
+		.modal-enter { 
+			opacity: 0; 
+			pointer-events: none; 
+			visibility: hidden; 
+			transform: scale(0.985); 
+			transition: all 0.28s cubic-bezier(0.16,1,0.3,1); 
+		}
+		.modal-enter.show { 
+			opacity: 1; 
+			pointer-events: auto; 
+			visibility: visible; 
+			transform: scale(1); 
+		}
+
+		.hdr-cat-btn, .cat-btn {
+			transition: all 0.28s var(--ease-out-smooth);
+		}
+		.swipe-target {
+			touch-action: pan-y;
+		}
+
+		/* Shimmer Effect */
+		@keyframes skeleton-shimmer {
+			0% { background-position: -200% 0; }
+			100% { background-position: 200% 0; }
+		}
+		.skeleton-shimmer {
+			background: linear-gradient(
+				90deg, 
+				rgba(255, 255, 255, 0.03) 25%, 
+				rgba(255, 255, 255, 0.09) 50%, 
+				rgba(255, 255, 255, 0.03) 75%
+			);
+			background-size: 200% 100%;
+			animation: skeleton-shimmer 1.8s infinite ease-in-out;
+		}
+
+		/* Toast Notification */
+		@keyframes toast-in {
+			from { opacity: 0; transform: translate(-50%, 16px) scale(0.95); }
+			to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+		}
+		.toast-animate {
+			animation: toast-in 0.28s var(--ease-out-smooth) forwards;
+		}
+
+		.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 20px); }
+		.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+		.ad-progress-fill { transition: width 0.2s linear; }
+
+		button:focus-visible,
+		input:focus-visible,
+		a:focus-visible {
+			outline: 2px solid rgba(255, 255, 255, 0.6);
+			outline-offset: 2px;
+		}
+
+		/* =========================================================
+		   LIVE TV PLAYER STYLES
+		========================================================= */
+		.tv-spinner { 
+			width: 36px; 
+			height: 36px; 
+			border: 3px solid rgba(255,255,255,0.12); 
+			border-radius: 50%; 
+			border-top-color: #fff; 
+			animation: tv-spin 0.75s linear infinite; 
+		}
+		@keyframes tv-spin { to { transform: rotate(360deg); } }
+		@keyframes tv-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+		.tv-player-layout { 
+			display: flex; 
+			flex-direction: column; 
+			width: 100%; 
+			height: 100%; 
+			background: #000; 
+			overflow: hidden; 
+		}
+
+		.tv-video-area {
+			position: relative;
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			max-height: 56vh;
+			background: #000;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			flex-shrink: 0;
+			border-bottom: 1px solid rgba(255,255,255,0.08);
+		}
+		.tv-video-area video { 
+			width: 100%; 
+			height: 100%; 
+			object-fit: contain; 
+			background: #000; 
+			display: block; 
+		}
+
+		.tv-wrapper.idle .controls-bar,
+		.tv-wrapper.idle .quality-menu { 
+			opacity: 0; 
+			pointer-events: none; 
+		}
+		.tv-wrapper.idle .controls-bar { transform: translateY(12px); }
+
+		.tv-overlay-top { 
+			position: absolute; 
+			top: 0; left: 0; 
+			width: 100%; height: 42%; 
+			background: linear-gradient(180deg,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.25) 55%,transparent 100%); 
+			pointer-events: none; 
+			z-index: 20; 
+		}
+		.tv-overlay-gradient { 
+			position: absolute; 
+			bottom: 0; left: 0; 
+			width: 100%; height: 48%; 
+			background: linear-gradient(0deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.3) 55%,transparent 100%); 
+			pointer-events: none; 
+			z-index: 20; 
+		}
+
+		.tv-loading-overlay { 
+			position: absolute; 
+			inset: 0; 
+			background: rgba(0,0,0,0.88); 
+			display: none; 
+			justify-content: center; 
+			align-items: center; 
+			flex-direction: column; 
+			gap: 12px; 
+			z-index: 35; 
+			backdrop-filter: blur(12px); 
+		}
+
+		.tv-top-bar { 
+			position: absolute; 
+			top: max(10px, env(safe-area-inset-top)); 
+			left: max(10px, env(safe-area-inset-left)); 
+			right: max(10px, env(safe-area-inset-right)); 
+			z-index: 40; 
+			display: flex; 
+			align-items: flex-start; 
+			justify-content: space-between; 
+			gap: 10px; 
+			pointer-events: none; 
+		}
+		.tv-top-left { 
+			display: flex; 
+			align-items: center; 
+			gap: 8px; 
+			pointer-events: auto; 
+			max-width: calc(100% - 110px); 
+		}
+		.tv-top-right { 
+			pointer-events: auto; 
+			flex-shrink: 0; 
+			display: flex; 
+			flex-direction: column; 
+			align-items: flex-end; 
+			justify-content: center; 
+		}
+
+		.live-badge { 
+			background: #fff; 
+			color: #000; 
+			padding: 2px 7px; 
+			border-radius: 9999px; 
+			font-size: 9px; 
+			font-weight: 800; 
+			letter-spacing: 0.4px; 
+			display: flex; 
+			align-items: center; 
+			gap: 4px; 
+			flex-shrink: 0; 
+		}
+		.live-badge::before { 
+			content: ''; 
+			width: 5px; 
+			height: 5px; 
+			background: #ef4444; 
+			border-radius: 50%; 
+			animation: tv-pulse 1.4s infinite; 
+		}
+		.ad-badge { 
+			background: #3f3f46; 
+			color: #fff; 
+			padding: 2px 6px; 
+			border-radius: 9999px; 
+			font-size: 9px; 
+			font-weight: 800; 
+			letter-spacing: 0.4px; 
+			flex-shrink: 0; 
+		}
+
+		/* Shopping Product Overlay inside TV */
+		.tv-product-overlay {
+			position: absolute;
+			bottom: 64px;
+			left: 12px;
+			z-index: 46;
+			max-width: 245px;
+			min-width: 170px;
+			background: rgba(18, 18, 22, 0.94);
+			backdrop-filter: blur(18px);
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			border-radius: 14px;
+			padding: 9px;
+			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+			transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		.tv-product-overlay.collapsed {
+			max-width: 38px;
+			min-width: 38px;
+			width: 38px;
+			height: 38px;
+			padding: 0;
+			border-radius: 50%;
+			overflow: hidden;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: rgba(225, 29, 72, 0.95);
+			cursor: pointer;
+		}
+		.tv-product-overlay.collapsed .product-content { display: none; }
+		.tv-product-overlay.collapsed .product-collapsed-icon { display: flex; }
+		.product-collapsed-icon { display: none; color: #fff; }
+		.tv-wrapper.idle .tv-product-overlay { opacity: 0.88; }
+
+		/* Bottom Controls inside TV Player */
+		.controls-bar { 
+			position: absolute; 
+			bottom: 28px; 
+			left: 0; 
+			width: 100%; 
+			padding: 0 12px; 
+			display: flex; 
+			justify-content: flex-end; 
+			align-items: center; 
+			z-index: 45; 
+			gap: 8px; 
+			transition: all 0.3s ease; 
+		}
+		.controls-right { 
+			display: flex; 
+			align-items: center; 
+			gap: 6px; 
+			flex-shrink: 0; 
+			overflow-x: auto; 
+			max-width: 100%; 
+			padding-bottom: 2px;
+		}
+
+		.btn-control, .ch-btn, #tvCloseBtn {
+			background: rgba(255, 255, 255, 0.12);
+			backdrop-filter: blur(16px);
+			border: 1px solid rgba(255, 255, 255, 0.18);
+			color: #fff;
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			flex-shrink: 0;
+		}
+		.btn-control:hover, .ch-btn:hover, #tvCloseBtn:hover { 
+			background: rgba(255, 255, 255, 0.26); 
+			transform: scale(1.06); 
+		}
+		.btn-control:active, .ch-btn:active, #tvCloseBtn:active { transform: scale(0.94); }
+		.btn-control svg, .ch-btn svg, #tvCloseBtn svg { width: 15px; height: 15px; fill: currentColor; }
+		.btn-control.active-q { background: rgba(255, 255, 255, 0.32); border-color: rgba(255, 255, 255, 0.55); }
+
+		.ch-btn {
+			width: 40px;
+			height: 40px;
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+		}
+		.ch-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+		.volume-wrap { 
+			display: flex; 
+			align-items: center; 
+			gap: 8px; 
+			background: rgba(255,255,255,0.06); 
+			border: 1px solid rgba(255,255,255,0.12); 
+			border-radius: 9999px; 
+			padding: 4px 12px 4px 6px; 
+			backdrop-filter: blur(14px); 
+			height: 38px; 
+		}
+		.volume-slider { 
+			-webkit-appearance: none; 
+			appearance: none; 
+			width: 75px; 
+			height: 4px; 
+			background: rgba(255,255,255,0.25); 
+			border-radius: 2px; 
+			outline: none; 
+			cursor: pointer; 
+		}
+		.volume-slider::-webkit-slider-thumb { 
+			-webkit-appearance: none; 
+			width: 13px; 
+			height: 13px; 
+			background: #fff; 
+			border-radius: 50%; 
+			cursor: pointer; 
+			box-shadow: 0 1px 4px rgba(0,0,0,0.4); 
+		}
+
+		.quality-menu { 
+			position: absolute; 
+			bottom: 58px; 
+			right: 10px; 
+			background: rgba(18,18,22,0.97); 
+			backdrop-filter: blur(24px); 
+			border: 1px solid rgba(255,255,255,0.14); 
+			border-radius: 14px; 
+			padding: 6px; 
+			min-width: 140px; 
+			max-height: 210px; 
+			overflow-y: auto; 
+			z-index: 60; 
+			box-shadow: 0 12px 36px rgba(0,0,0,0.65); 
+			opacity: 0; 
+			visibility: hidden; 
+			transform: translateY(8px) scale(0.96); 
+			transition: all 0.2s ease; 
+		}
+		.quality-menu.show { 
+			opacity: 1; 
+			visibility: visible; 
+			transform: translateY(0) scale(1); 
+		}
+		.quality-menu-title { 
+			font-size: 9px; 
+			font-weight: 700; 
+			color: #71717a; 
+			padding: 5px 10px 4px; 
+			letter-spacing: 0.5px; 
+			text-transform: uppercase; 
+		}
+		.quality-option { 
+			display: flex; 
+			align-items: center; 
+			justify-content: space-between; 
+			padding: 7px 10px; 
+			border-radius: 8px; 
+			font-size: 12.5px; 
+			font-weight: 600; 
+			color: #d4d4d8; 
+			cursor: pointer; 
+			transition: all 0.14s; 
+		}
+		.quality-option:hover { background: rgba(255,255,255,0.09); color: #fff; }
+		.quality-option.active { background: rgba(255,255,255,0.16); color: #fff; }
+		.quality-option .check { width: 13px; height: 13px; opacity: 0; }
+		.quality-option.active .check { opacity: 1; }
+
+		.tv-bottom-content { 
+			flex: 1; 
+			overflow-y: auto; 
+			width: 100%; 
+			background: #0a0a0c; 
+			display: flex; 
+			flex-direction: column; 
+			-webkit-overflow-scrolling: touch;
+		}
+		.bottom-controls-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 12px 16px;
+			background: rgba(18, 18, 22, 0.72);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+			gap: 12px;
+			flex-wrap: wrap;
+			flex-shrink: 0;
+		}
+
+		.rec-panel { width: 100%; padding: 16px; flex: 1; }
+		.rec-panel.hidden-rec { display: none; }
+		.rec-title { 
+			font-size: 11px; 
+			font-weight: 700; 
+			color: #a1a1aa; 
+			letter-spacing: 0.5px; 
+			margin-bottom: 12px; 
+			display: flex; 
+			align-items: center; 
+			gap: 6px; 
+			text-transform: uppercase; 
+		}
+		.rec-scroll { 
+			display: grid; 
+			grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
+			gap: 10px; 
+		}
+		.rec-card { 
+			background: rgba(255,255,255,0.05); 
+			border: 1px solid rgba(255,255,255,0.08); 
+			border-radius: 12px; 
+			padding: 10px; 
+			cursor: pointer; 
+			transition: all 0.2s ease; 
+		}
+		.rec-card:hover { 
+			background: rgba(255,255,255,0.11); 
+			border-color: rgba(255,255,255,0.22); 
+			transform: translateY(-2px); 
+		}
+		.rec-card-logo { 
+			width: 100%; 
+			height: 40px; 
+			background: rgba(0,0,0,0.45); 
+			border-radius: 8px; 
+			display: flex; 
+			align-items: center; 
+			justify-content: center; 
+			overflow: hidden; 
+			border: 1px solid rgba(255,255,255,0.07); 
+			margin-bottom: 7px; 
+		}
+		.rec-card-logo img { max-width: 78%; max-height: 78%; object-fit: contain; }
+		.rec-card-title { 
+			font-size: 12px; 
+			font-weight: 700; 
+			color: #fff; 
+			white-space: nowrap; 
+			overflow: hidden; 
+			text-overflow: ellipsis; 
+		}
+		.rec-card-cat { font-size: 10px; color: #71717a; font-weight: 500; margin-top: 1px; }
+		.rec-card-live { 
+			display: flex; 
+			align-items: center; 
+			gap: 4px; 
+			font-size: 10px; 
+			color: #d4d4d8; 
+			margin-top: 4px; 
+		}
+		.rec-card-live .dot { 
+			width: 4px; 
+			height: 4px; 
+			background: #ef4444; 
+			border-radius: 50%; 
+			animation: tv-pulse 1.4s infinite; 
+			flex-shrink: 0; 
+		}
+
+		/* News Ticker */
+		.tv-ticker-bar {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			height: 24px;
+			background: rgba(0, 0, 0, 0.82);
+			backdrop-filter: blur(8px);
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			display: flex;
+			align-items: center;
+			overflow: hidden;
+			z-index: 38;
+		}
+		.tv-ticker-badge {
+			background: #e11d48;
+			color: #fff;
+			font-size: 9px;
+			font-weight: 800;
+			padding: 0 9px;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			letter-spacing: 0.4px;
+			flex-shrink: 0;
+			z-index: 2;
+			box-shadow: 4px 0 12px rgba(0,0,0,0.45);
+		}
+		.tv-ticker-content-wrap {
+			flex: 1;
+			overflow: hidden;
+			white-space: nowrap;
+			position: relative;
+			display: flex;
+			align-items: center;
+		}
+		.tv-ticker-text {
+			display: inline-block;
+			white-space: nowrap;
+			padding-left: 100%;
+			animation: ticker-scroll 28s linear infinite;
+			font-size: 10.5px;
+			font-weight: 600;
+			color: rgba(255, 255, 255, 0.95);
+			letter-spacing: 0.25px;
+		}
+		@keyframes ticker-scroll {
+			0% { transform: translate3d(0, 0, 0); }
+			100% { transform: translate3d(-100%, 0, 0); }
+		}
+
+		@media (min-width: 640px) {
+			.tv-video-area { 
+				aspect-ratio: auto; 
+				height: 58vh; 
+				max-height: 62vh;
+			}
+			.tv-top-bar { top: 14px; left: 16px; right: 16px; }
+			.controls-bar { bottom: 32px; padding: 0 16px; gap: 10px; }
+			.btn-control, #tvCloseBtn { width: 38px; height: 38px; }
+			.ch-btn { width: 44px; height: 44px; }
+			.btn-control svg, #tvCloseBtn svg { width: 17px; height: 17px; }
+			.ch-btn svg { width: 20px; height: 20px; }
+			.volume-wrap { height: 42px; padding: 4px 14px 4px 8px; }
+			.volume-slider { width: 95px; }
+			.quality-menu { bottom: 70px; right: 16px; min-width: 145px; }
+			.rec-scroll { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+		}
+		@media (min-width: 1024px) {
+			.tv-video-area { height: 62vh; max-height: 68vh; }
+			.rec-scroll { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+		}
+		@media (max-height: 500px) and (orientation: landscape) {
+			.tv-video-area { 
+				aspect-ratio: auto; 
+				height: 100%; 
+				max-height: none;
+				flex: 1;
+			}
+			.tv-bottom-content { display: none; }
+			.controls-bar { bottom: 18px; }
+			.tv-ticker-bar { height: 20px; }
+		}
+		.tv-wrapper:fullscreen .tv-video-area,
+		.tv-wrapper:-webkit-full-screen .tv-video-area {
+			height: 100%;
+			max-height: none;
+			aspect-ratio: auto;
+		}
+		.tv-wrapper:fullscreen .tv-bottom-content,
+		.tv-wrapper:-webkit-full-screen .tv-bottom-content {
+			display: none;
+		}
+	</style>
+
+	<script>
+		if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.getRegistrations().then(function(registrations) {
+				for (let registration of registrations) {
+					registration.unregister();
+				}
+			});
+		}
+
+		if ('caches' in window) {
+			caches.keys().then(function(names) {
+				for (let name of names) {
+					caches.delete(name);
+				}
+			});
+		}
+
+		function getUncachedUrl(url) {
+			if (!url) return url;
+			if (url.includes('sign=') || url.includes('embed') || url.includes('youtu') || url.includes('dropbox.com')) {
+				return url;
+			}
+			const separator = url.includes('?') ? '&' : '?';
+			return url + separator + '_nocache=' + Date.now();
+		}
+
+		tailwind.config = {
+			darkMode: 'class',
+			theme: {
+				extend: {
+					fontFamily: {
+						sans: ['"Plus Jakarta Sans"', '"Prompt"', 'sans-serif'],
+						display: ['"Poppins"', '"Prompt"', 'sans-serif']
+					},
+					colors: {
+						surface: {
+							50: '#09090B',
+							100: '#121216',
+							200: '#1C1C22',
+							300: '#27272F'
+						},
+						darkbg: '#050507'
+					}
+				}
+			}
+		};
+	</script>
+</head>
+<body class="antialiased font-sans bg-darkbg text-zinc-100 h-screen w-screen overflow-hidden flex flex-col selection:bg-white selection:text-black">
+
+	<!-- Navigation Header -->
+	<header id="main-header" class="fixed top-0 inset-x-0 z-40 pt-safe glass-header">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+			
+			<!-- Header Brand / Title -->
+			<div class="flex items-center shrink-0 cursor-pointer group" onclick="resetView()" role="button" tabindex="0" aria-label="Back to Home" onkeydown="if(event.key==='Enter')resetView()">
+				<div class="flex flex-col">
+					<span class="text-lg sm:text-2xl font-black tracking-widest text-white leading-none group-hover:text-zinc-200 transition-colors">
+						SAiB
+					</span>
+					<span class="text-[8px] sm:text-[9px] text-zinc-400 font-semibold tracking-[0.25em] uppercase mt-1">
+						ENTERTAINMENT & TV
+					</span>
+				</div>
+			</div>
+
+			<!-- Search Bar with '/' Shortcut Badge -->
+			<div class="flex-1 max-w-md relative">
+				<div class="relative w-full">
+					<input type="text" id="main-search" placeholder="Search Live TV, movies, series, short dramas..." 
+						class="w-full bg-surface-100/90 hover:bg-surface-100 focus:bg-surface-200 border border-white/10 focus:border-white/40 rounded-full py-2 sm:py-2.5 pl-4 pr-14 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none transition-all duration-300 shadow-inner"
+						oninput="debouncedSearch(this.value)"
+						autocomplete="off"
+						spellcheck="false"
+						aria-label="Search media and live TV channels">
+					<kbd id="search-kbd-hint" class="hidden sm:inline-flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono font-bold text-zinc-400 bg-white/5 border border-white/10 rounded pointer-events-none">/</kbd>
+					<button onclick="clearSearch()" id="main-clear" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs font-semibold text-zinc-400 hover:text-white transition-opacity duration-300 opacity-0 pointer-events-none" title="Clear search" aria-label="Clear search">
+						Clear
+					</button>
+				</div>
+			</div>
+
+			<!-- Desktop Category Pills -->
+			<div class="hidden lg:flex items-center gap-1 shrink-0 bg-surface-100/70 p-1 rounded-full border border-white/10 backdrop-blur-md" role="tablist">
+				<button data-cat="All" onclick="filterCategory('All')" class="hdr-cat-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black shadow-md shadow-white/10" role="tab" aria-selected="true">All</button>
+				<button data-cat="LiveTV" onclick="filterCategory('LiveTV')" class="hdr-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5" role="tab" aria-selected="false">
+					<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+					<span>Live TV</span>
+				</button>
+				<button data-cat="ShortDramas" onclick="filterCategory('ShortDramas')" class="hdr-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5" role="tab" aria-selected="false">
+					<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+					<span>Short Dramas</span>
+				</button>
+				<button data-cat="Movies" onclick="filterCategory('Movies')" class="hdr-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white" role="tab" aria-selected="false">Movies</button>
+				<button data-cat="Series" onclick="filterCategory('Series')" class="hdr-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white" role="tab" aria-selected="false">Series</button>
+				<button data-cat="Cartoons" onclick="filterCategory('Cartoons')" class="hdr-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white" role="tab" aria-selected="false">Animation</button>
+			</div>
+
+		</div>
+	</header>
+
+	<!-- Main Content Container -->
+	<main id="main-container" class="relative z-10 flex-1 overflow-y-auto custom-scrollbar w-full pt-20 sm:pt-24 pb-safe">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+			
+			<!-- Hero Slider -->
+			<div id="hero-slider-container" class="swipe-target relative w-full mb-6 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 glass-panel shadow-2xl group select-none" role="region" aria-label="Featured content">
+				<div id="hero-slides" class="relative w-full h-[270px] sm:h-[370px] lg:h-[450px] overflow-hidden">
+					<!-- Slides injected dynamically -->
+				</div>
+				<button onclick="moveSlide(-1)" class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/65 hover:bg-white hover:text-black text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 focus:opacity-100 active:scale-90" aria-label="Previous slide">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+				</button>
+				<button onclick="moveSlide(1)" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/65 hover:bg-white hover:text-black text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 focus:opacity-100 active:scale-90" aria-label="Next slide">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+				</button>
+				<div id="hero-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10" role="tablist">
+					<!-- Dots injected dynamically -->
+				</div>
+			</div>
+
+			<!-- Mobile & Tablet Category Filter Bar -->
+			<div class="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-2" role="tablist">
+				<button data-cat="All" onclick="filterCategory('All')" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-white text-black shadow-md shadow-white/10" role="tab" aria-selected="true">All</button>
+				<button data-cat="LiveTV" onclick="filterCategory('LiveTV')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-surface-100 hover:bg-surface-200 text-zinc-300 border border-white/10 flex items-center gap-1.5" role="tab" aria-selected="false">
+					<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+					<span>Live TV</span>
+				</button>
+				<button data-cat="ShortDramas" onclick="filterCategory('ShortDramas')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-surface-100 hover:bg-surface-200 text-zinc-300 border border-white/10 flex items-center gap-1.5" role="tab" aria-selected="false">
+					<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+					<span>Short Dramas</span>
+				</button>
+				<button data-cat="Movies" onclick="filterCategory('Movies')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-surface-100 hover:bg-surface-200 text-zinc-300 border border-white/10" role="tab" aria-selected="false">Movies</button>
+				<button data-cat="Series" onclick="filterCategory('Series')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-surface-100 hover:bg-surface-200 text-zinc-300 border border-white/10" role="tab" aria-selected="false">Series</button>
+				<button data-cat="Cartoons" onclick="filterCategory('Cartoons')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-surface-100 hover:bg-surface-200 text-zinc-300 border border-white/10" role="tab" aria-selected="false">Animation</button>
+			</div>
+
+			<!-- =========================================================================
+				 LIVE TV CHANNELS SECTION (24/7 Broadcasts with Real-Time Program Progress)
+			========================================================================== -->
+			<section id="live-tv-section" class="mb-9">
+				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+					<div class="flex items-center gap-2">
+						<span class="relative flex h-2.5 w-2.5">
+							<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+							<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+						</span>
+						<h2 class="text-sm sm:text-base lg:text-lg font-extrabold text-white tracking-wide">
+							24/7 Live TV Channels
+						</h2>
+						<span class="text-[9px] sm:text-[10px] bg-red-500/15 text-red-400 border border-red-500/30 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">ON AIR</span>
+					</div>
+
+					<div class="flex items-center justify-between sm:justify-end gap-2">
+						<div id="tv-subcat-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+						<div class="hidden sm:flex items-center gap-1.5 shrink-0 ml-1">
+							<button onclick="scrollTVRow(-1)" class="w-7 h-7 rounded-full bg-surface-100 hover:bg-surface-200 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all active:scale-90" aria-label="Scroll TV channels left">
+								<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+							</button>
+							<button onclick="scrollTVRow(1)" class="w-7 h-7 rounded-full bg-surface-100 hover:bg-surface-200 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all active:scale-90" aria-label="Scroll TV channels right">
+								<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div id="tv-channels-grid" class="flex gap-3 sm:gap-3.5 overflow-x-auto custom-scrollbar pb-2.5 snap-x snap-mandatory"></div>
+			</section>
+
+			<!-- Continue Watching Section -->
+			<div id="continue-section" class="mb-10 hidden">
+				<div class="flex items-center justify-between mb-4">
+					<h2 class="text-base sm:text-lg lg:text-xl font-bold text-white flex items-center gap-2.5 tracking-wide">
+						<span class="w-1.5 h-5 bg-emerald-400 rounded-full" aria-hidden="true"></span>
+						<span class="font-extrabold tracking-wider text-white">Continue Watching</span>
+					</h2>
+					<button onclick="clearWatchHistory()" class="text-xs text-zinc-400 hover:text-white transition-colors px-3 py-1 rounded-full bg-surface-100 hover:bg-surface-200 border border-white/10">
+						Clear History
+					</button>
+				</div>
+				<div id="continue-row-track" class="flex gap-4 overflow-x-auto custom-scrollbar pb-3 snap-x snap-mandatory"></div>
+			</div>
+
+			<!-- Short Dramas Spotlight Shelf (Vertical 9:16 Showcase) -->
+			<div id="short-dramas-section" class="mb-10">
+				<div class="flex items-center justify-between mb-4">
+					<div class="flex items-center gap-2.5">
+						<span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" aria-hidden="true"></span>
+						<h2 class="text-base sm:text-lg lg:text-xl font-extrabold text-white tracking-wide">
+							Trending Short Dramas
+						</h2>
+						<span class="text-[10px] sm:text-xs bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">Vertical 9:16</span>
+					</div>
+					<button onclick="filterCategory('ShortDramas')" class="text-xs font-semibold text-zinc-400 hover:text-white transition-colors flex items-center gap-1">
+						<span>View All</span>
+						<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+					</button>
+				</div>
+				<div id="short-dramas-track" class="flex gap-3.5 sm:gap-4 overflow-x-auto custom-scrollbar pb-4 snap-x snap-mandatory"></div>
+			</div>
+
+			<!-- Trending Section -->
+			<div id="hot-section" class="mb-10">
+				<div class="flex items-center justify-between mb-4">
+					<h2 class="text-base sm:text-lg lg:text-xl font-bold text-white flex items-center gap-2.5 tracking-wide">
+						<span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+						<span class="font-extrabold uppercase tracking-wider text-white">Trending Now</span>
+						<span class="text-[10px] sm:text-xs bg-white/10 text-white border border-white/20 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-widest">Top Pick</span>
+					</h2>
+					<div class="hidden sm:flex items-center gap-2">
+						<button onclick="scrollHotRow(-1)" class="w-8 h-8 rounded-full bg-surface-100 hover:bg-surface-200 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all duration-300 active:scale-90 shadow-md" aria-label="Scroll left">
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+						</button>
+						<button onclick="scrollHotRow(1)" class="w-8 h-8 rounded-full bg-surface-100 hover:bg-surface-200 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all duration-300 active:scale-90 shadow-md" aria-label="Scroll right">
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+						</button>
+					</div>
+				</div>
+				<div id="hot-row-track" class="flex gap-4 overflow-x-auto custom-scrollbar pb-4 snap-x snap-mandatory"></div>
+			</div>
+
+			<!-- VOD Catalog Section -->
+			<div id="vod-catalog-wrapper">
+				<div class="flex items-center justify-between mb-4 sm:mb-6 gap-3">
+					<h2 id="section-title" class="text-base sm:text-lg lg:text-xl font-bold text-white flex items-center gap-2.5 tracking-wide">
+						<span class="w-1.5 h-5 bg-white rounded-full" aria-hidden="true"></span> All Titles
+					</h2>
+					<div class="flex items-center gap-2">
+						<select id="sort-select" onchange="handleSortChange(this.value)" aria-label="Sort media" class="bg-surface-100 hover:bg-surface-200 border border-white/10 text-zinc-300 text-xs font-medium rounded-full px-3.5 py-1.5 outline-none focus:border-white/40 cursor-pointer transition-colors">
+							<option value="random">Recommended</option>
+							<option value="newest">Newest First</option>
+							<option value="az">A - Z</option>
+						</select>
+						<span id="media-count" class="text-xs text-zinc-400 font-medium bg-surface-100 px-3.5 py-1.5 rounded-full border border-white/10 shadow-sm">0 Titles</span>
+					</div>
+				</div>
+
+				<!-- Media Grid Layout -->
+				<div id="media-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-5 lg:gap-6"></div>
+			</div>
+		</div>
+	</main>
+
+	<!-- =========================================================================
+		 LIVE TV FULLSCREEN PLAYER MODAL (24/7 Schedule, EPG, Quality, PiP, Shop)
+	========================================================================== -->
+	<div id="tv-player-modal" class="modal-enter fixed inset-0 z-[120] bg-black hidden" role="dialog" aria-modal="true" aria-label="Live TV Player">
+		<div class="tv-player-layout tv-wrapper" id="tvWrapper">
+
+			<!-- Video Section -->
+			<div class="tv-video-area">
+				<!-- Top Bar -->
+				<div class="tv-top-bar">
+					<div class="tv-top-left">
+						<button onclick="closeTV()" id="tvCloseBtn" title="Close TV (Esc)" aria-label="Close TV">
+							<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+						</button>
+						<div class="flex items-center gap-2 min-w-0 bg-zinc-900/85 px-2.5 py-1.5 rounded-full backdrop-blur-md border border-white/15" id="statusContainer">
+							<div class="live-badge" id="liveBadge">LIVE</div>
+							<div id="tv-status" class="text-[11px] sm:text-xs font-bold text-white drop-shadow-md max-w-[130px] sm:max-w-[260px] truncate">Connecting...</div>
+						</div>
+					</div>
+
+					<div class="tv-top-right" id="channelLogoContainer">
+						<img id="channelLogo" class="h-7 sm:h-9 w-auto max-w-[80px] sm:max-w-[110px] object-contain drop-shadow-xl" src="" alt="" onerror="handleTVLogoError(this)">
+						<span id="channelNameFallback" class="hidden text-xs sm:text-sm font-black tracking-wide text-white drop-shadow-md"></span>
+						<div id="tvLiveClock" class="text-[10px] sm:text-xs font-mono font-bold text-white/90 drop-shadow-md mt-0.5 tracking-wider">00:00:00</div>
+					</div>
+				</div>
+
+				<div class="tv-overlay-top"></div>
+				<div class="tv-overlay-gradient"></div>
+
+				<!-- Loading Overlay -->
+				<div class="tv-loading-overlay" id="tvLoadingOverlay">
+					<div class="tv-spinner"></div>
+					<div class="text-white text-xs font-semibold tracking-wide" id="tvLoadingText">Connecting to live stream...</div>
+				</div>
+
+				<!-- Video Element -->
+				<video id="tvLivePlayer" autoplay playsinline muted preload="auto"></video>
+
+				<!-- Shopping Product Banner Overlay -->
+				<div id="tvProductOverlay" class="tv-product-overlay hidden">
+					<button onclick="toggleProductCard(event)" class="absolute -top-1.5 -right-1.5 bg-zinc-800 border border-white/20 text-white rounded-full w-5 h-5 flex items-center justify-center text-[9px] z-10 hover:bg-zinc-700" aria-label="Collapse product card">✕</button>
+					
+					<div class="product-collapsed-icon" onclick="toggleProductCard(event)" title="View Flash Offer">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+					</div>
+
+					<div class="product-content flex flex-col gap-1.5">
+						<div class="flex items-center gap-2">
+							<img id="shopProductImg" src="" alt="Product" class="w-10 h-10 object-cover rounded-md bg-black shrink-0 border border-white/10">
+							<div class="flex flex-col min-w-0 flex-1">
+								<div class="flex items-center gap-1">
+									<span id="shopProductDiscount" class="px-1.5 py-0.2 bg-rose-600 text-white font-extrabold text-[8px] rounded-full hidden"></span>
+									<span class="text-[8px] font-bold text-rose-400 uppercase tracking-wider">FLASH OFFER</span>
+								</div>
+								<h5 id="shopProductTitle" class="text-[11px] font-bold text-white truncate leading-tight mt-0.5">Product Name</h5>
+								<div class="flex items-baseline gap-1 mt-0.5">
+									<span id="shopProductPrice" class="text-xs font-black text-emerald-400">$0</span>
+									<span id="shopProductOriginalPrice" class="text-[9px] text-zinc-400 line-through hidden">$0</span>
+								</div>
+							</div>
+						</div>
+						<a id="shopProductLink" href="#" target="_blank" rel="noopener noreferrer" onclick="haptic()" class="w-full bg-white text-black text-center text-[10px] font-extrabold py-1.5 px-2 rounded-lg hover:bg-zinc-200 transition-colors flex items-center justify-center gap-1">
+							<span>Buy Now</span>
+							<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+						</a>
+					</div>
+				</div>
+
+				<!-- Breaking News Ticker -->
+				<div class="tv-ticker-bar" id="tvTickerBar">
+					<div class="tv-ticker-badge">NEWS</div>
+					<div class="tv-ticker-content-wrap">
+						<div class="tv-ticker-text" id="tvTickerText">Welcome to SAiB Live TV • Broadcasting 24/7 in crystal-clear HD</div>
+					</div>
+				</div>
+
+				<!-- Player Controls -->
+				<div class="controls-bar" id="controlsBar">
+					<div class="controls-right no-scrollbar">
+						<button class="btn-control" id="audioSubBtn" onclick="toggleAudioSubMenu()" title="Audio & Subtitles">
+							<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-9 7H9.5v-.5h-2v3h2V13H11v1c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1z"/></svg>
+						</button>
+						<button class="btn-control" id="pipBtn" onclick="togglePiP()" title="Picture-in-Picture (PiP)">
+							<svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4-8H1c-.55 0-1 .45-1 1v16c0 .55.45 1 1 1h22c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zm-2 16H3V5h18v14z"/></svg>
+						</button>
+						<button class="btn-control relative" id="sleepBtn" onclick="toggleSleepMenu()" title="Sleep Timer">
+							<svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+							<span id="sleepTimerBadge" class="hidden absolute -top-1 -right-1 bg-white text-black text-[9px] font-bold px-1 rounded-full"></span>
+						</button>
+						<button class="btn-control" id="epgModalBtn" onclick="toggleEPGModal()" title="TV Guide (EPG)">
+							<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v2H7zm0 4h8v2H7z"/></svg>
+						</button>
+						<button class="btn-control" id="qualityBtn" title="Video Quality">
+							<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+						</button>
+						<button class="btn-control" id="fullscreenBtn" title="Fullscreen (F)">
+							<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+						</button>
+					</div>
+				</div>
+
+				<!-- Menus -->
+				<div class="quality-menu" id="audioSubMenu">
+					<div class="quality-menu-title">Audio Track</div>
+					<div id="audioOptions" class="mb-1">
+						<div class="quality-option active"><span>Default Audio</span></div>
+					</div>
+					<div class="quality-menu-title border-t border-white/10 pt-1">Subtitles / CC</div>
+					<div id="subOptions">
+						<div class="quality-option active"><span>Off</span></div>
+					</div>
+				</div>
+
+				<div class="quality-menu" id="sleepMenu">
+					<div class="quality-menu-title">Sleep Timer</div>
+					<div class="quality-option" onclick="setSleepTimer(0)"><span>Off</span></div>
+					<div class="quality-option" onclick="setSleepTimer(15)"><span>15 Minutes</span></div>
+					<div class="quality-option" onclick="setSleepTimer(30)"><span>30 Minutes</span></div>
+					<div class="quality-option" onclick="setSleepTimer(60)"><span>1 Hour</span></div>
+					<div class="quality-option" onclick="setSleepTimer(120)"><span>2 Hours</span></div>
+				</div>
+
+				<div class="quality-menu" id="qualityMenu">
+					<div class="quality-menu-title">Video Quality</div>
+					<div id="qualityOptions">
+						<div class="quality-option active" data-level="-1">
+							<span>Auto</span>
+							<svg class="check" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Bottom Content (Volume, Channel Switchers, Recommended Channels) -->
+			<div class="tv-bottom-content custom-scrollbar">
+				<div class="bottom-controls-bar">
+					<div class="volume-wrap">
+						<button class="btn-control" id="tvMuteBtn" style="width:28px;height:28px;background:transparent;border:none;" title="Mute / Unmute (M)">
+							<svg id="tvVolIcon" style="display:none;width:15px;height:15px;" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+							<svg id="tvMuteIcon" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+						</button>
+						<input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="1" title="Volume">
+					</div>
+
+					<div class="flex items-center gap-2.5">
+						<button class="ch-btn" id="prevChannelBtn" title="Previous Channel (←)">
+							<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+						</button>
+						<span class="text-xs font-semibold text-zinc-400 px-1">Switch Channel</span>
+						<button class="ch-btn" id="nextChannelBtn" title="Next Channel (→)">
+							<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+						</button>
+					</div>
+				</div>
+
+				<div class="rec-panel pb-safe" id="recPanel">
+					<div class="rec-title">
+						<svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+						More Live TV Channels
+					</div>
+					<div class="rec-scroll" id="recScroll"></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<!-- EPG Modal (Program Guide) -->
+	<div id="epg-modal" class="modal-enter fixed inset-0 z-[150] bg-black/80 backdrop-blur-xl hidden flex items-center justify-center p-4 sm:p-6">
+		<div class="bg-surface-100 border border-white/15 w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[80vh]">
+			<div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-surface-200/50">
+				<div class="flex items-center gap-2.5">
+					<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+					<h3 class="text-base font-bold text-white" id="epgModalTitle">Broadcast Schedule</h3>
+				</div>
+				<button onclick="toggleEPGModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 hover:text-white transition-colors" aria-label="Close guide">
+					<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+				</button>
+			</div>
+			<div class="p-4 sm:p-5 overflow-y-auto custom-scrollbar space-y-2.5" id="epgModalContent"></div>
+		</div>
+	</div>
+
+	<!-- =========================================================================
+		 DEDICATED VERTICAL SHORT DRAMA PLAYER MODAL (TikTok / Reels Experience)
+	========================================================================== -->
+	<div id="short-drama-modal" class="modal-animated fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden select-none" role="dialog" aria-modal="true" aria-label="Vertical Short Drama Player">
+		
+		<!-- Blurred Ambient Background -->
+		<div id="sd-ambient-bg" class="absolute inset-0 bg-cover bg-center opacity-25 blur-3xl scale-110 pointer-events-none transition-all duration-700"></div>
+		<div class="absolute inset-0 bg-black/65 pointer-events-none"></div>
+
+		<!-- Phone-sized Vertical Stage on Desktop, Fullscreen on Mobile -->
+		<div id="sd-stage" class="relative w-full h-full sm:w-[420px] sm:h-[92vh] sm:rounded-3xl bg-zinc-950 sm:border sm:border-white/15 overflow-hidden shadow-2xl flex flex-col justify-between">
+			
+			<!-- Top Overlay Bar -->
+			<div class="absolute top-0 inset-x-0 z-30 p-4 pt-safe flex items-center justify-between bg-gradient-to-b from-black/85 via-black/40 to-transparent">
+				<button onclick="closeShortDramaPlayer()" class="w-10 h-10 rounded-full bg-black/50 hover:bg-white hover:text-black text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition-all active:scale-90" aria-label="Close Short Drama">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+				</button>
+
+				<div class="flex flex-col items-center max-w-[60%] px-2 text-center">
+					<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold tracking-wider uppercase">Short Drama</span>
+					<h3 id="sd-header-title" class="text-xs sm:text-sm font-bold text-white truncate w-full mt-1 drop-shadow">Loading...</h3>
+				</div>
+
+				<!-- Playback Speed Toggle -->
+				<button id="sd-speed-btn" onclick="cycleShortDramaSpeed()" class="px-2.5 py-1.5 rounded-full bg-black/50 hover:bg-white/20 text-white text-xs font-extrabold backdrop-blur-md border border-white/15 transition-all active:scale-90" title="Playback Speed">
+					1.0x
+				</button>
+			</div>
+
+			<!-- Video Viewport -->
+			<div id="sd-viewport" class="relative w-full h-full bg-black flex items-center justify-center overflow-hidden">
+				<video id="sd-video" class="w-full h-full object-cover" playsinline webkit-playsinline></video>
+				<div id="sd-iframe-wrap" class="w-full h-full hidden"></div>
+
+				<!-- Center Play/Pause Indicator -->
+				<div id="sd-play-indicator" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200">
+					<div class="w-16 h-16 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-2xl">
+						<svg class="w-8 h-8 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+					</div>
+				</div>
+
+				<!-- Loading Spinner -->
+				<div id="sd-loader" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center z-20 transition-opacity duration-300">
+					<div class="w-11 h-11 rounded-full border-2 border-white/15 border-t-rose-500 animate-spin mb-3"></div>
+					<span class="text-xs text-zinc-300 font-medium">Loading short drama episode...</span>
+				</div>
+			</div>
+
+			<!-- Right Floating Action Bar -->
+			<div class="absolute right-3 bottom-28 z-30 flex flex-col items-center gap-4">
+				<button onclick="toggleShortDramaDrawer(true)" class="flex flex-col items-center gap-1 group">
+					<div class="w-11 h-11 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform group-active:scale-90 shadow-lg">
+						<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+					</div>
+					<span id="sd-ep-badge-right" class="text-[10px] font-bold text-white drop-shadow">EP 1</span>
+				</button>
+
+				<button onclick="toggleShortDramaAutoNext()" class="flex flex-col items-center gap-1 group" title="Auto-Play Next Episode">
+					<div id="sd-autonext-circle" class="w-11 h-11 rounded-full bg-rose-500/80 backdrop-blur-md border border-rose-400/50 flex items-center justify-center transition-transform group-active:scale-90 shadow-lg">
+						<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+					</div>
+					<span id="sd-autonext-label" class="text-[10px] font-bold text-rose-300 drop-shadow">Auto: ON</span>
+				</button>
+
+				<button onclick="toggleShortDramaMute()" class="flex flex-col items-center gap-1 group">
+					<div class="w-11 h-11 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform group-active:scale-90 shadow-lg">
+						<svg id="sd-mute-icon" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+					</div>
+					<span id="sd-mute-label" class="text-[10px] font-bold text-white drop-shadow">Sound</span>
+				</button>
+			</div>
+
+			<!-- Bottom Info & Interactive Scrubber -->
+			<div class="absolute bottom-0 inset-x-0 z-30 p-4 pb-safe bg-gradient-to-t from-black/95 via-black/65 to-transparent flex flex-col gap-2.5">
+				<div class="pr-16">
+					<div class="flex items-center gap-2 mb-1">
+						<span id="sd-ep-pill" class="px-2 py-0.5 rounded bg-white text-black text-[10px] font-extrabold">EP. 1 / 10</span>
+						<span id="sd-genre-tag" class="text-[11px] text-zinc-300 font-medium">#Drama #Romance</span>
+					</div>
+					<h4 id="sd-ep-title" class="text-sm sm:text-base font-bold text-white leading-snug line-clamp-1">Episode 1</h4>
+					<p id="sd-synopsis" class="text-xs text-zinc-300/90 line-clamp-2 mt-0.5 leading-relaxed"></p>
+				</div>
+
+				<div class="flex items-center gap-2.5 pt-1">
+					<button onclick="prevShortDramaEpisode()" id="sd-prev-ep-btn" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white disabled:opacity-30 transition-all" title="Previous Episode">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+					</button>
+					
+					<div class="flex-1 flex flex-col gap-1">
+						<input type="range" id="sd-scrubber" min="0" max="100" value="0" step="0.1" oninput="seekShortDrama(this.value)" class="w-full h-1.5 bg-white/25 rounded-lg appearance-none cursor-pointer accent-rose-500">
+						<div class="flex justify-between text-[10px] text-zinc-400 font-mono">
+							<span id="sd-time-current">00:00</span>
+							<span>Tap to Pause/Play • Swipe Up/Down</span>
+							<span id="sd-time-total">00:00</span>
+						</div>
+					</div>
+
+					<button onclick="nextShortDramaEpisode()" id="sd-next-ep-btn" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white disabled:opacity-30 transition-all" title="Next Episode">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+					</button>
+				</div>
+			</div>
+
+			<!-- Slide-Up Episode Selector Drawer -->
+			<div id="sd-drawer-backdrop" onclick="toggleShortDramaDrawer(false)" class="absolute inset-0 bg-black/70 backdrop-blur-sm z-40 hidden transition-opacity"></div>
+			<div id="sd-episode-drawer" class="absolute inset-x-0 bottom-0 z-50 bg-zinc-900/95 border-t border-white/15 rounded-t-3xl p-5 max-h-[72%] flex flex-col transform translate-y-full transition-transform duration-300 ease-out">
+				<div class="w-10 h-1 bg-white/25 rounded-full mx-auto mb-3 shrink-0"></div>
+				<div class="flex items-center justify-between mb-3 shrink-0">
+					<div>
+						<h4 id="sd-drawer-title" class="text-sm font-bold text-white">Select Episode</h4>
+						<p id="sd-drawer-subtitle" class="text-[11px] text-zinc-400">0 Episodes • Seamless Playback</p>
+					</div>
+					<button onclick="toggleShortDramaDrawer(false)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300" aria-label="Close episode list">
+						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+					</button>
+				</div>
+				<div id="sd-drawer-grid" class="grid grid-cols-5 gap-2 overflow-y-auto custom-scrollbar pr-1 pb-4"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- =========================================================================
+		 STANDARD LANDSCAPE VIDEO PLAYER MODAL (Movies, Series, Cartoons)
+	========================================================================== -->
+	<div id="video-modal" class="modal-animated fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col lg:flex-row overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+		
+		<!-- Player Container -->
+		<div class="flex-1 flex flex-col h-[42vh] sm:h-[52vh] lg:h-full bg-black relative">
+			
+			<!-- Modal Header Overlay -->
+			<div class="absolute top-0 inset-x-0 z-30 p-3 sm:p-5 flex items-center justify-between bg-gradient-to-b from-black/95 via-black/50 to-transparent pointer-events-none">
+				<button onclick="closeVideo()" class="pointer-events-auto p-2 sm:p-2.5 rounded-full bg-zinc-900/80 hover:bg-white hover:text-black text-white backdrop-blur-md border border-white/15 transition-all duration-300 active:scale-90 flex items-center justify-center" aria-label="Close Player">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+				</button>
+				
+				<div class="flex flex-col items-center max-w-[60%] px-2">
+					<h3 id="vm-title" class="text-xs sm:text-sm lg:text-base font-semibold text-white truncate w-full text-center tracking-wide">Connecting...</h3>
+					<span id="vm-ep-subtitle" class="text-[10px] sm:text-xs text-zinc-400 truncate w-full text-center mt-0.5"></span>
+				</div>
+
+				<!-- Action Controls: Server Switch -->
+				<div class="pointer-events-auto flex items-center gap-2">
+					<button id="vm-server-btn" onclick="toggleServer()" class="px-2.5 py-1.5 rounded-full bg-zinc-900/85 hover:bg-white/20 text-zinc-200 text-[11px] font-semibold backdrop-blur-md border border-white/15 transition-all flex items-center gap-1.5" title="Switch Server">
+						<span id="server-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+						<span id="server-label">Server 1</span>
+					</button>
+				</div>
+			</div>
+
+			<!-- Video Display Screen -->
+			<div class="relative flex-1 w-full h-full flex items-center justify-center bg-black overflow-hidden">
+				<div id="embed-player-container" class="w-full h-full hidden"></div>
+				<video id="std-player" class="w-full h-full hidden object-contain outline-none" controls playsinline controlsList="nodownload"></video>
+
+				<!-- Modern Minimalist Ads Overlay Container -->
+				<div id="ads-overlay" class="absolute inset-0 bg-black z-40 flex items-center justify-center hidden select-none">
+					<video id="ad-video-player" class="w-full h-full object-contain hidden" playsinline muted></video>
+
+					<div id="ad-banner-container" class="relative w-full h-full flex items-center justify-center p-4 bg-gradient-to-b from-zinc-950 via-zinc-900 to-black hidden">
+						<div class="relative max-w-2xl max-h-[85%] rounded-2xl overflow-hidden border border-white/10 bg-surface-100 shadow-2xl flex flex-col items-center justify-center p-2 group">
+							<img id="ad-banner-img" src="" class="max-w-full max-h-[70vh] object-contain rounded-xl" alt="Advertisement">
+						</div>
+					</div>
+
+					<div id="ad-text-container" class="relative w-full h-full flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-zinc-950 via-zinc-900 to-black hidden">
+						<div class="max-w-md w-full p-6 sm:p-8 rounded-3xl bg-surface-100/90 border border-white/10 backdrop-blur-2xl text-center space-y-5 shadow-2xl relative overflow-hidden">
+							<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 font-extrabold text-[10px] uppercase tracking-widest border border-amber-500/20">
+								<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Sponsored
+							</span>
+							<h3 id="ad-text-title" class="text-base sm:text-xl font-bold text-white leading-snug"></h3>
+							<p id="ad-text-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-sm mx-auto"></p>
+							<div class="pt-2">
+								<a id="ad-text-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm transition-all transform hover:scale-105 active:scale-95 shadow-xl w-full sm:w-auto">
+									<span>Visit Sponsor</span>
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="absolute top-4 inset-x-4 sm:top-6 sm:inset-x-6 z-50 flex items-center justify-between pointer-events-none">
+						<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-xl text-xs font-semibold text-zinc-300 shadow-xl pointer-events-auto">
+							<span id="ad-counter-badge" class="text-amber-400 font-bold">Ad 1 of 3</span>
+							<span class="text-zinc-600">•</span>
+							<span id="ad-timer-badge" class="text-zinc-400 uppercase tracking-wider text-[10px]">VIDEO</span>
+						</div>
+						<a id="ad-visit-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-xs flex items-center gap-1.5 backdrop-blur-xl border border-white/15 transition-all shadow-xl pointer-events-auto group">
+							<span>Visit Sponsor</span>
+							<svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+						</a>
+					</div>
+
+					<div class="absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-6 z-50 flex flex-col gap-3">
+						<div class="flex justify-end">
+							<button id="ad-skip-btn" onclick="skipAd()" disabled class="px-4 py-2 rounded-full bg-black/60 text-zinc-500 font-semibold text-xs border border-white/10 transition-all flex items-center gap-2 cursor-not-allowed backdrop-blur-xl shadow-2xl">
+								<span id="ad-skip-text">Skip in 5s</span>
+							</button>
+						</div>
+						<div class="w-full h-1 bg-white/10 rounded-full overflow-hidden backdrop-blur-sm">
+							<div id="ad-progress-bar" class="h-full bg-amber-400 w-0 ad-progress-fill"></div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Status Overlay -->
+				<div id="video-status-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/95 p-6 text-center z-20 backdrop-blur-md transition-opacity duration-500">
+					<div id="status-spinner" class="relative w-14 h-14 mb-4 flex items-center justify-center">
+						<div class="absolute inset-0 rounded-full border-2 border-white/10 border-t-white animate-spin"></div>
+						<div class="w-8 h-8 rounded-full bg-white/5 border border-white/20 flex items-center justify-center">
+							<span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+						</div>
+					</div>
+					<h4 id="status-main-text" class="text-sm sm:text-base font-bold text-white mb-1.5 tracking-wide">Loading Stream...</h4>
+					<p id="status-sub-text" class="text-xs text-zinc-400 font-normal max-w-xs leading-relaxed">Connecting to server...</p>
+					<button id="status-retry-btn" onclick="retryCurrentStream()" class="hidden mt-4 px-5 py-2 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs transition-all active:scale-95">
+						Retry / Switch Server
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Sidebar Episodes & Recommended Posters -->
+		<div class="w-full lg:w-96 h-[58vh] sm:h-[48vh] lg:h-full bg-surface-50 border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col shrink-0">
+			<div class="px-4 py-3 bg-surface-100/50 border-b border-white/10 flex items-center justify-between shrink-0">
+				<div class="flex items-center gap-2 text-white font-bold text-xs sm:text-sm tracking-wide">
+					<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+					Episodes
+				</div>
+				<div class="flex items-center gap-2">
+					<label class="flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer select-none" title="Auto-play next episode">
+						<input type="checkbox" id="auto-next-toggle" checked class="accent-white rounded cursor-pointer">
+						<span>Auto-Next</span>
+					</label>
+					<span id="vm-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/20">0 Episodes</span>
+				</div>
+			</div>
+			
+			<div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-6 custom-scrollbar pb-safe">
+				<div id="vm-episodes" class="space-y-2.5"></div>
+				<div id="vm-recommended-container" class="pt-4 border-t border-white/10">
+					<div class="flex items-center justify-between mb-3 px-1">
+						<h4 class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+							<span class="w-1.5 h-3.5 bg-white rounded-full" aria-hidden="true"></span> You May Also Like
+						</h4>
+						<span class="text-[10px] text-zinc-500 font-medium uppercase tracking-widest">Recommended</span>
+					</div>
+					<div id="vm-recommended-list" class="grid grid-cols-2 gap-2.5"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast Notification Container -->
+	<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[500] pointer-events-none flex flex-col items-center gap-2"></div>
+
+	<script>
+		// =========================================================================
+		// LIVE TV CHANNELS & SCHEDULE DATABASE
+		// =========================================================================
+		const GLOBAL_ADS = [
+			{ id: "gad1", title: "Commercial Break", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+		];
+
+		const CHANNELS_DATA = [
+			{
+				id: "ch1", title: "SAiB Channel 1", category: "Entertainment",
+				logo: "https://dl.dropbox.com/scl/fi/x6505b7hscdynuik0vvet/1778035536882.png?rlkey=t4sbndvttljkdc02xzx4r2hr7&st=6m8zvb8j&dl=0",
+				banner: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+				channelAds: [{ id: "ch1_ad1", title: "Channel Sponsor", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }],
+				schedule: [
+					{ start: "23:00", end: "01:00", title: "Sports Highlight Live", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+					{ start: "01:10", end: "03:00", title: "Music Non-Stop Hits", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+					{ start: "03:10", end: "05:00", title: "Gingaman VS Megaranger", tv: "https://dl.dropbox.com/scl/fi/qwkf5q3ipmvzqov7gdgxd/Gingaman-VS-Megaranger-Hmong-Dubbed.mp4?rlkey=10rpcpww5uzy50ukfnrbw5az4&st=e665h50w&dl=0" },
+					{ start: "07:30", end: "08:00", title: "Dragon Ball Z Special", tv: "https://dl.dropbox.com/scl/fi/w5d9hkvk1e9snq65iw25r/0a8b6939b28b8c1acccbea33f9d35c5a.mp4?rlkey=m3dxl3bt1j9a29ixjqtbk2g49&st=jaqzhgw3&dl=0" },
+					{ start: "08:00", end: "23:00", title: "24/7 Variety & Entertainment Live", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+				]
+			},
+			{
+				id: "ch_shop", title: "SAiB Showcase Mall", category: "Shopping",
+				logo: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=300&auto=format&fit=crop",
+				banner: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1200&auto=format&fit=crop",
+				channelAds: [],
+				schedule: [
+					{ 
+						start: "00:00", end: "24:00", title: "Smart Watch & Gadgets Clearance", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+						product: {
+							name: "Smart Watch Ultra Series 9 (Free Extra Strap)",
+							price: "$49.99",
+							originalPrice: "$99.99",
+							discount: "-50%",
+							image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=400&auto=format&fit=crop",
+							buyUrl: "https://shopee.co.th"
+						}
+					}
+				]
+			},
+			{
+				id: "ch2", title: "SAiB Tech TV", category: "Technology",
+				logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/512px-Amazon_Prime_Video_logo.svg.png",
+				banner: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop",
+				channelAds: [],
+				schedule: [
+					{ start: "00:00", end: "12:00", title: "Tech Showcase & Reviews", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+					{ start: "12:00", end: "24:00", title: "Future Tech & Gadgets", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+				]
+			},
+			{
+				id: "ch3", title: "SAiB Cinema", category: "Movies",
+				logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/512px-Netflix_2015_logo.svg.png",
+				banner: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
+				channelAds: [],
+				schedule: [
+					{ start: "00:00", end: "24:00", title: "Cinema Non-Stop Blockbuster", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+				]
+			},
+			{
+				id: "ch99", title: "Midnight Club", category: "18+",
+				logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Pornhub-logo.svg/512px-Pornhub-logo.svg.png",
+				banner: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=1200&auto=format&fit=crop",
+				channelAds: [],
+				schedule: [
+					{ start: "00:00", end: "24:00", title: "Uncensored Midnight Entertainment", tv: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+				]
+			}
+		];
+
+		const TV_SUB_CATEGORIES = ["All", "Shopping", "Entertainment", "Technology", "Movies", "18+"];
+
+		// ========== Media Sources (ShortDramas, Movies, Series, Cartoons) ==========
+		const ALL_MEDIA_SOURCE = [
+			{
+				id: 101,
+				title: "The Ruthless CEO's Amnesiac Secretary",
+				category: "ShortDramas",
+				isHot: true,
+				hotBadge: "HOT 1",
+				genreTag: "#Romance #CEO #Drama",
+				synopsis: "When a sudden accident erases his secretary's memory of their secret affair, the cold-hearted CEO stops at nothing to win back her heart.",
+				cover: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+				episodes: [
+					{ name: "EP 1: The Night Memories Faded", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" },
+					{ name: "EP 2: 90-Day Love Contract", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
+					{ name: "EP 3: Secrets in the Executive Suite", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" },
+					{ name: "EP 4: The Fake Fiancée Appears", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4" },
+					{ name: "EP 5: Exposed at the Gala", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" }
+				]
+			},
+			{
+				id: 102,
+				title: "Reborn to Revenge: The Fallen Heiress",
+				category: "ShortDramas",
+				isHot: true,
+				hotBadge: "HOT 2",
+				genreTag: "#TimeTravel #Revenge #Thriller",
+				synopsis: "Betrayed until her final breath, she wakes up three years before her wedding with all her memories intact to rewrite her fate and avenge everyone who wronged her.",
+				cover: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+				episodes: [
+					{ name: "EP 1: Awakening on the Wedding Day", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
+					{ name: "EP 2: Unmasking the Stepsister", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" },
+					{ name: "EP 3: Mysterious Dynasty Ally", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4" },
+					{ name: "EP 4: The Final Checkmate", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" }
+				]
+			},
+			{
+				id: 103,
+				title: "Mafia Doctor: Hidden Love in the Shadows",
+				category: "ShortDramas",
+				isHot: false,
+				genreTag: "#Action #Mafia #IntenseDrama",
+				synopsis: "A top trauma surgeon is forced to save a syndicate boss in the dead of night, sparking a dangerous bond neither of them can escape.",
+				cover: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+				episodes: [
+					{ name: "EP 1: Midnight Emergency Surgery", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" },
+					{ name: "EP 2: Iron Rules of the Underworld", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" },
+					{ name: "EP 3: Protected With His Life", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" }
+				]
+			},
+			{
+				id: 104,
+				title: "My Troublesome Heiress & The Stoic Bodyguard",
+				category: "ShortDramas",
+				isHot: false,
+				genreTag: "#Comedy #Romance #Bodyguard",
+				synopsis: "A rebellious billionaire heiress tries every trick to escape arranged dates, only to fall for the deadpan bodyguard who sees through every move.",
+				cover: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+				episodes: [
+					{ name: "EP 1: Operation Escape the Mansion", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4" },
+					{ name: "EP 2: The New Bodyguard", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
+					{ name: "EP 3: Trapped in Love", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" }
+				]
+			},
+			{ 
+				id: 83, 
+				title: "Hello (2026)", 
+				category: "Cartoons", 
+				isHot: true, 
+				hotBadge: "TOP 1", 
+				cover: "https://m.media-amazon.com/images/M/MV5BYjkwODE1ZmYtMTBjZS00MmQ2LTk3NDYtNzEzNjE0MTZiZjVmXkEyXkFqcGc@._V1_.jpg", 
+				url: "https://ice-us-10963357.icedrive.io/download?p=EF7hCdp5PoX93X3oBnZXmqV3nQEPiDLO0qZ2FNrEYm1oLtahPvIdDsrSxWODHRYgdgRMrkAMPNOAxiBsAIEH3mcLuUCl2bFDyDNN3szeLoWS56Ettha2yeWuJVszjLhRFXB7xR1U_BH98tdCyrAjniUj2d8dezGUFRVQYoxAuxVWZAcm.1GPf6_tFOT1KFTDuwgvVPJHq7vY11gvdHzE4Fcw.a41CZIPG19K4Uj3VXvH6N_d.icU9pa4_hN0m0asfrRMzVAh2ySnoi445zMgmk199W77crKGt0E_rM5fwfg-", 
+				backupUrl: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" 
+			},
+			{ 
+				id: 82, 
+				title: "Tuag Vim Nyiaj [Series]", 
+				category: "Series", 
+				isHot: true, 
+				hotBadge: "TOP 2", 
+				cover: "https://i.ytimg.com/vi/3S8omk1qGiY/maxresdefault.jpg", 
+				episodes: [
+					{ name: "Tuag Vim Nyiaj 1", url: "https://youtu.be/3S8omk1qGiY?si=-QHMO1IavVGI0sp8", backupUrl: "https://youtu.be/3S8omk1qGiY" },
+					{ name: "Tuag Vim Nyiaj 2", url: "https://youtu.be/q6HYlv4VtHw?si=p1voD3SvWtb0_sZD", backupUrl: "https://youtu.be/q6HYlv4VtHw" },
+					{ name: "Tuag Vim Nyiaj 3", url: "https://youtu.be/B46bz9WCbwY?si=O37ApKSeQHpSxhMe", backupUrl: "https://youtu.be/B46bz9WCbwY" }
+				]
+			},
+			{ 
+				id: 81, 
+				title: "Koj Dag Kuv Tuag [Movie]", 
+				category: "Movies", 
+				isHot: true, 
+				hotBadge: "TOP 3", 
+				cover: "https://i.ytimg.com/vi/Rjx8bWqg22s/sddefault.jpg", 
+				episodes: [
+					{ name: "Koj Dag Kuv Tuag 1", url: "https://youtu.be/sKOu7_440xI?si=H6wSYNWCuMtIXSGe", backupUrl: "https://youtu.be/sKOu7_440xI" },
+					{ name: "Koj Dag Kuv Tuag 2", url: "https://youtu.be/4rdKtBnw7pk?si=Un96CUudNETowfNq", backupUrl: "https://youtu.be/4rdKtBnw7pk" }
+				]
+			},
+			{ 
+				id: 79, 
+				title: "Our House (2025)", 
+				category: "Movies", 
+				isHot: true, 
+				hotBadge: "TOP 4", 
+				cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs5CGnI6_9tpi8Iu4xJR8LdQYVO16hM_lOrqx7vW_-smZWrQJBsZzh9gEr&s=10", 
+				url: "https://dl-a10b-1531.mypikpak.com/download/?fid=4uy0qJKV0RO1saeVO0VUOOAUZZDWOcOM7UVs5T6EUBIAdNsBPVa_d0nb2oVKScFIj6z7r-ulL5eOHuTt-Gvq7WDoZzT-vUu_tJ2oJhKlEDU=&from=5&verno=3&prod=pikpak&expire=1793663793&g=ADE37E2676A33AC24286C68599E67A574D658CFE&ui=888880000069648&t=0&ms=6300000&th=6300000&f=108808550&alt=0&us=0&hspu=&po=0&userid=&category=original&fileid=VP5KVsjFMswfLEHPJNWVn0CXo2&x_nd=0&pr=XQPkPvr9WWiIuMvELmrVer54CwhI85grb0kldLyO_2frizJZktAGYR8i2ZC73VA4IKWWrTq8JVoEAicJ4nbk7jCO7wOeZuYiuB7XB5Fay56ExpOUoTOTVmUL_ySVIVMybNa7MLUEkD03FSzcjPXbku7XfMsn-81SpNGg6doho5tEii4wy9hkZJ9C8h2auy9kanc-z0Pz9f__wM-zo5Mi4ow0D-U7sYjFYgGhR6qOJdbXdzOopRIASZ0zg7mw2jyG0-ea6nYkgVEodBU26WykcexXk-kkgcppNKudp30YBwhxrqUrL3wg4yU0q3An5xj5MAz2NSsSbgIJrXge41NS26_YO2N7B4QWUP3GG6_wCfUcKrSUS6mAagcTpjTbLFAagNVjTlZjepVm6TGfgeIpA4GNPstY9GALU7Y7DjSU14T7vb6JbQ8eMf5kHi_qTvKGUCb8X6Fp1joo5BCk0r8dYazBISODU0I8uOhHHgb36l03NXPWnDql4PulY017H0GM&sign=D32EE816F21305EC058139B25AAAD1D9", 
+				backupUrl: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" 
+			},
+			{ 
+				id: 78, 
+				title: "Swords of Legends Soul and Blade", 
+				category: "Movies", 
+				isHot: true, 
+				hotBadge: "TOP 5", 
+				cover: "https://pic5.iqiyipic.com/image/20260319/9f/e8/v_194303010_m_601_th_260_360.jpg", 
+				url: "https://play.gumlet.io/embed/6ae8790511835e0e95448738", 
+				backupUrl: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" 
+			},
+			{ 
+				id: 77, 
+				title: "The Wailing (2016)", 
+				category: "Movies", 
+				isHot: true, 
+				hotBadge: "TOP 6", 
+				cover: "https://img.online-station.net/image_content/2023/06/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B8%B5_The-Wailing.jpg", 
+				url: "https://dl-a10b-1531.mypikpak.com/download/?fid=4uy0qJKV0RO1saeVO0VUOOAUZZDWOcOM7UVs5T6EUBIAdNsBPVa_d0nb2oVKScFIj6z7r-ulL5eOHuTt-Gvq7WDoZzT-vUu_tJ2oJhKlEDU=&from=5&verno=3&prod=pikpak&expire=1793663793&g=ADE37E2676A33AC24286C68599E67A574D658CFE&ui=888880000069648&t=0&ms=6300000&th=6300000&f=108808550&alt=0&us=0&hspu=&po=0&userid=&category=original&fileid=VP5KVsjFMswfLEHPJNWVn0CXo2&x_nd=0&pr=XQPkPvr9WWiIuMvELmrVer54CwhI85grb0kldLyO_2frizJZktAGYR8i2ZC73VA4IKWWrTq8JVoEAicJ4nbk7jCO7wOeZuYiuB7XB5Fay56ExpOUoTOTVmUL_ySVIVMybNa7MLUEkD03FSzcjPXbku7XfMsn-81SpNGg6doho5tEii4wy9hkZJ9C8h2auy9kanc-z0Pz9f__wM-zo5Mi4ow0D-U7sYjFYgGhR6qOJdbXdzOopRIASZ0zg7mw2jyG0-ea6nYkgVEodBU26WykcexXk-kkgcppNKudp30YBwhxrqUrL3wg4yU0q3An5xj5MAz2NSsSbgIJrXge41NS26_YO2N7B4QWUP3GG6_wCfUcKrSUS6mAagcTpjTbLFAagNVjTlZjepVm6TGfgeIpA4GNPstY9GALU7Y7DjSU14T7vb6JbQ8eMf5kHi_qTvKGUCb8X6Fp1joo5BCk0r8dYazBISODU0I8uOhHHgb36l03NXPWnDql4PulY017H0GM&sign=D32EE816F21305EC058139B25AAAD1D9", 
+				backupUrl: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" 
+			},
+			{ 
+				id: 76, 
+				title: "The Kings Warden", 
+				category: "Cartoons", 
+				cover: "https://m.media-amazon.com/images/M/MV5BYjkwODE1ZmYtMTBjZS00MmQ2LTk3NDYtNzEzNjE0MTZiZjVmXkEyXkFqcGc@._V1_.jpg", 
+				url: "https://main.24playerhd.com/m3u8/d7120d536a161856a50848a0/d7120d536a161856a50848a0438.m3u8", 
+				backupUrl: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" 
+			},
+			{ 
+				id: 75, 
+				title: "Colony", 
+				category: "Movies", 
+				cover: "https://m.media-amazon.com/images/M/MV5BMDgwNzhmMjItMDhlYi00ODdlLWI1NjUtZDgxZGMzMGU5MmM4XkEyXkFqcGc@._V1_.jpg", 
+				url: "https://main.24playerhd.com/m3u8/eded5de9785d301e6fd7f76a/eded5de9785d301e6fd7f76a438.m3u8", 
+				backupUrl: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" 
+			},
+			{ 
+				id: 69, 
+				title: "Hmong Nursery Rhymes", 
+				category: "Cartoons", 
+				cover: "https://i.ytimg.com/vi/SwwDrxbZVuM/maxresdefault.jpg", 
+				url: "https://youtu.be/VdF8qw5QAWs?si=EfTXaMf1BjvYPZS8", 
+				backupUrl: "https://youtu.be/VdF8qw5QAWs" 
+			}
+		];
+
+		/* --- ADS DATABASE --- */
+		const ADS_DATABASE = [
+			{ type: 'video', title: 'Cyberpunk Game Trailer', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', link: 'https://www.google.com' },
+			{ type: 'image', title: 'Special Movie Pass 50% Off', src: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1000&q=80', link: 'https://www.netflix.com' },
+			{ type: 'text', title: '🚀 Go SAiB VIP Today — 50% Off', description: 'Enjoy 4K entertainment and vertical short dramas with zero ad interruptions. Subscribe now!', buttonText: 'Claim Offer', link: 'https://www.google.com' }
+		];
+
+		// ========== Persistent Storage Keys ==========
+		const STORAGE_KEYS = {
+			HISTORY: 'saib_platform_history_v1',
+			PROGRESS: 'saib_platform_progress_v1',
+			TV_VOLUME: 'saib_platform_tv_volume_v1'
+		};
+
+		// ========== State ==========
+		let currentAdTimer = null;
+		let adCountdown = 5;
+		let pendingMediaPlayback = null;
+		let currentAdQueue = [];
+		let currentAdIndex = 0;
+		const TOTAL_ADS_PER_VIEW = 3;
+		let hlsInstance = null;
+		let sdHlsInstance = null;
+		let isAdPlaying = false;
+		let preparedPlayUrl = null;
+		let preparedStreamType = 'direct';
+		let preparedVideoId = null;
+
+		// Short Drama Player State
+		const SD_STATE = {
+			isOpen: false,
+			drama: null,
+			episodeIndex: 0,
+			playbackRate: 1.0,
+			autoNext: true,
+			isMuted: false
+		};
+
+		// Live TV State
+		let activeTVSubCategory = "All";
+		let activeTVChannel = null;
+		let tvHlsInstance = null;
+		let isTVMuted = true;
+		let currentVolume = loadFromStorage(STORAGE_KEYS.TV_VOLUME, 1);
+		let preferredQuality = -1;
+		let tvIdleTimeout = null;
+		let tvSyncInterval = null;
+		let tvCardRefreshInterval = null;
+		let currentPlayingTvUrl = null;
+		let qualityMenuOpen = false;
+		let sleepTimerTimeout = null;
+		let sleepCountdownInterval = null;
+		let sleepEndTime = null;
+
+		function shuffleArray(array) {
+			const shuffled = [...array];
+			for (let i = shuffled.length - 1; i > 0; i--) {
+				const j = Math.floor(Math.random() * (i + 1));
+				[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+			}
+			return shuffled;
+		}
+
+		function loadFromStorage(key, fallback) {
+			try {
+				const raw = localStorage.getItem(key);
+				return raw !== null ? JSON.parse(raw) : fallback;
+			} catch (e) {
+				return fallback;
+			}
+		}
+
+		function saveToStorage(key, value) {
+			try {
+				localStorage.setItem(key, JSON.stringify(value));
+			} catch (e) {
+				console.warn('Storage unavailable', e);
+			}
+		}
+
+		function buildFeaturedSlides() {
+			const tvSlides = CHANNELS_DATA.slice(0, 2).map(ch => ({
+				isTV: true,
+				tvId: ch.id,
+				title: ch.title,
+				category: `Live TV • ${ch.category}`,
+				cover: ch.banner
+			}));
+			const vodSlides = shuffleArray(ALL_MEDIA_SOURCE).slice(0, 4).map(m => ({
+				isTV: false,
+				id: m.id,
+				title: m.title,
+				category: m.category,
+				cover: m.cover
+			}));
+			return [...tvSlides, ...vodSlides];
+		}
+
+		const STATE = {
+			items: shuffleArray(ALL_MEDIA_SOURCE),
+			activeCategory: 'All',
+			sortBy: 'random',
+			searchQuery: '',
+			currentPlayingItem: null,
+			currentEpisodeIndex: 0,
+			activeServer: 'primary',
+			hasTriedFallback: false,
+			currentSlide: 0,
+			featuredItems: buildFeaturedSlides(),
+			hotItems: ALL_MEDIA_SOURCE.filter(i => i.isHot),
+			sliderInterval: null,
+			history: loadFromStorage(STORAGE_KEYS.HISTORY, []),
+			progressMap: loadFromStorage(STORAGE_KEYS.PROGRESS, {})
+		};
+
+		function haptic() {
+			if (navigator.vibrate) navigator.vibrate(8);
+		}
+
+		function showToast(message) {
+			const container = document.getElementById('toast-container');
+			if (!container) return;
+			const toast = document.createElement('div');
+			toast.className = 'toast-animate px-4 py-2.5 rounded-full bg-zinc-900/95 border border-white/20 text-white text-xs font-semibold shadow-2xl backdrop-blur-xl flex items-center gap-2';
+			toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>${message}</span>`;
+			container.appendChild(toast);
+			setTimeout(() => {
+				toast.style.opacity = '0';
+				toast.style.transition = 'opacity 0.3s ease';
+				setTimeout(() => toast.remove(), 300);
+			}, 2400);
+		}
+
+		// =========================================================================
+		// LIVE TV TIME & SCHEDULE HELPERS (With Real-Time Progress Calculation)
+		// =========================================================================
+		function getNowSec() {
+			const n = new Date();
+			return n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
+		}
+		function timeStrToSec(t) {
+			if (!t) return 0;
+			const p = t.split(":").map(Number);
+			return (p[0] || 0) * 3600 + (p[1] || 0) * 60 + (p[2] || 0);
+		}
+		function isInTimeRange(now, start, end) {
+			return end > start ? (now >= start && now < end) : (now >= start || now < end);
+		}
+		function getCurrentProgram(schedule, now) {
+			if (!schedule?.length) return null;
+			return schedule.find(i => isInTimeRange(now, timeStrToSec(i.start), timeStrToSec(i.end))) || null;
+		}
+		function getProgramProgress(prog, now) {
+			if (!prog) return 0;
+			const s = timeStrToSec(prog.start);
+			const e = timeStrToSec(prog.end);
+			const total = e > s ? (e - s) : (86400 - s + e);
+			const elapsed = e > s ? (now - s) : (now >= s ? now - s : 86400 - s + now);
+			if (total <= 0) return 100;
+			return Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)));
+		}
+		function getUpcomingProgram(schedule, now) {
+			if (!schedule?.length) return null;
+			return schedule.map(i => {
+				let s = timeStrToSec(i.start);
+				if (s <= now) s += 86400;
+				return { ...i, startSec: s };
+			}).sort((a, b) => a.startSec - b.startSec)[0] || null;
+		}
+
+		function renderTVSubCategories() {
+			const bar = document.getElementById('tv-subcat-bar');
+			if (!bar) return;
+			bar.innerHTML = TV_SUB_CATEGORIES.map(cat => `
+				<button onclick="setTVSubCategory('${cat}')" class="px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all ${activeTVSubCategory === cat ? 'bg-white text-black shadow-md' : 'bg-surface-100 text-zinc-400 hover:text-white border border-white/10'}">
+					${cat === 'All' ? 'All Channels' : cat}
+				</button>
+			`).join('');
+		}
+
+		function setTVSubCategory(cat) {
+			haptic();
+			activeTVSubCategory = cat;
+			renderTVSubCategories();
+			renderTVChannels();
+		}
+
+		function scrollTVRow(direction) {
+			const track = document.getElementById('tv-channels-grid');
+			if (track) {
+				const scrollAmount = track.clientWidth * 0.75;
+				track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+			}
+		}
+
+		function handleCardLogoError(img, title) {
+			img.style.display = 'none';
+			if (img.nextElementSibling) {
+				img.nextElementSibling.classList.remove('hidden');
+				if (title) img.nextElementSibling.textContent = title;
+			}
+		}
+
+		function handleTVLogoError(img) {
+			img.style.display = 'none';
+			const fallback = document.getElementById('channelNameFallback');
+			if (fallback && activeTVChannel) {
+				fallback.textContent = activeTVChannel.title;
+				fallback.classList.remove('hidden');
+			}
+		}
+
+		function renderTVChannels() {
+			const section = document.getElementById('live-tv-section');
+			const container = document.getElementById('tv-channels-grid');
+			if (!section || !container) return;
+
+			if (STATE.activeCategory !== 'All' && STATE.activeCategory !== 'LiveTV') {
+				section.style.display = 'none';
+				return;
+			}
+
+			const term = normalizeText(STATE.searchQuery);
+			const now = getNowSec();
+			const list = CHANNELS_DATA.filter(ch => {
+				const cur = getCurrentProgram(ch.schedule, now);
+				const searchable = normalizeText(`${ch.title} ${ch.category} ${cur ? cur.title : ''}`);
+				const matchSearch = !term || searchable.includes(term);
+				const matchSub = activeTVSubCategory === 'All' || ch.category === activeTVSubCategory;
+				return matchSearch && matchSub;
+			});
+
+			if (list.length === 0 && STATE.activeCategory !== 'LiveTV') {
+				section.style.display = 'none';
+				return;
+			}
+
+			section.style.display = 'block';
+
+			if (list.length === 0) {
+				container.innerHTML = `
+					<div class="w-full py-6 text-center bg-surface-100/50 rounded-xl border border-white/10">
+						<p class="text-xs text-zinc-400">No live TV channels match your search</p>
+					</div>
+				`;
+				return;
+			}
+
+			container.innerHTML = list.map(ch => {
+				const cur = getCurrentProgram(ch.schedule, now);
+				const next = getUpcomingProgram(ch.schedule, now);
+				const progress = getProgramProgress(cur, now);
+
+				return `
+					<div onclick="openTV('${ch.id}')" class="shrink-0 w-60 sm:w-68 snap-start glass-card-tv rounded-2xl p-3 flex flex-col justify-between cursor-pointer relative overflow-hidden group active:scale-[0.98]" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openTV('${ch.id}')"> 
+						${ch.category === '18+' ? '<div class="absolute top-2.5 right-11 bg-white text-black text-[8px] font-black px-1.5 py-0.5 rounded-full z-10">18+</div>' : ''} 
+						<div class="flex items-center gap-2.5"> 
+							<div class="w-11 h-11 rounded-xl bg-black/70 p-1.5 shrink-0 flex items-center justify-center border border-white/10 group-hover:border-white/30 transition-colors overflow-hidden"> 
+								<img src="${ch.logo}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" alt="${ch.title}" onerror="handleCardLogoError(this, '${ch.title.replace(/'/g, "\\'")}')"> 
+								<span class="hidden text-[10px] font-black text-center text-zinc-300 leading-tight">${ch.title}</span> 
+							</div> 
+							<div class="flex flex-col flex-1 min-w-0 pr-7"> 
+								<div class="flex items-center gap-1.5">
+									<h4 class="text-xs sm:text-sm font-bold text-white truncate">${ch.title}</h4>
+								</div>
+								<div class="flex items-center gap-1.5 mt-0.5"> 
+									<span class="relative flex h-1.5 w-1.5 shrink-0">
+										<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+										<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-500"></span>
+									</span> 
+									<span class="text-[10px] sm:text-[11px] text-zinc-300 font-medium truncate">${cur ? cur.title : 'Commercial Break'}</span> 
+								</div> 
+							</div> 
+						</div> 
+
+						<!-- Real-Time Program Progress Bar -->
+						<div class="mt-2.5">
+							<div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+								<div class="h-full bg-red-500 rounded-full transition-all duration-1000" style="width: ${progress}%"></div>
+							</div>
+						</div>
+
+						${next ? `
+						<div class="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px] text-zinc-500">
+							<div class="flex items-center gap-1 truncate pr-1.5">
+								<span class="px-1 py-0.2 bg-white/10 rounded text-[8px] font-bold text-zinc-300 shrink-0">NEXT</span>
+								<span class="truncate text-zinc-400">${next.title}</span>
+							</div>
+							<span class="text-[9px] text-zinc-500 font-mono shrink-0">${next.start}</span>
+						</div>` : ''} 
+						<div class="absolute right-2.5 top-3 w-7 h-7 rounded-full bg-white/10 border border-white/15 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all text-white"> 
+							<svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> 
+						</div> 
+					</div>
+				`;
+			}).join('');
+		}
+
+		// =========================================================================
+		// LIVE TV FULLSCREEN PLAYER CONTROLS & STREAMING ENGINE
+		// =========================================================================
+		function initTVSystem() {
+			document.getElementById("tvMuteBtn").onclick = () => {
+				if (isTVMuted) {
+					setTVMute(false);
+					document.getElementById("tvLivePlayer").volume = currentVolume;
+				} else {
+					setTVMute(true);
+				}
+			};
+			document.getElementById("volumeSlider").addEventListener("input", e => {
+				currentVolume = parseFloat(e.target.value);
+				saveToStorage(STORAGE_KEYS.TV_VOLUME, currentVolume);
+				const p = document.getElementById("tvLivePlayer");
+				p.volume = currentVolume;
+				if (currentVolume === 0) setTVMute(true);
+				else if (isTVMuted) setTVMute(false);
+			});
+			document.getElementById("fullscreenBtn").onclick = () => toggleTVFullscreen();
+			document.getElementById("prevChannelBtn").onclick = () => switchChannelByOffset(-1);
+			document.getElementById("nextChannelBtn").onclick = () => switchChannelByOffset(1);
+			document.getElementById("qualityBtn").onclick = e => {
+				e.stopPropagation();
+				toggleQualityMenu();
+			};
+
+			document.addEventListener("click", e => {
+				if (qualityMenuOpen && !e.target.closest("#qualityMenu") && !e.target.closest("#qualityBtn")) closeQualityMenu();
+				if (!e.target.closest("#audioSubMenu") && !e.target.closest("#audioSubBtn")) document.getElementById("audioSubMenu").classList.remove("show");
+				if (!e.target.closest("#sleepMenu") && !e.target.closest("#sleepBtn")) document.getElementById("sleepMenu").classList.remove("show");
+			});
+
+			const resetIdle = () => {
+				const w = document.getElementById("tvWrapper");
+				w.classList.remove('idle');
+				clearTimeout(tvIdleTimeout);
+				tvIdleTimeout = setTimeout(() => {
+					w.classList.add('idle');
+					closeQualityMenu();
+					document.getElementById("audioSubMenu").classList.remove("show");
+					document.getElementById("sleepMenu").classList.remove("show");
+				}, 4000);
+			};
+
+			const wrap = document.getElementById("tvWrapper");
+			wrap.addEventListener('mousemove', resetIdle);
+			wrap.addEventListener('touchstart', resetIdle, { passive: true });
+			wrap.addEventListener('click', resetIdle);
+		}
+
+		function toggleTVFullscreen() {
+			const w = document.getElementById("tvWrapper");
+			if (!document.fullscreenElement) {
+				w.requestFullscreen().then(() => {
+					if (screen.orientation && screen.orientation.lock) {
+						screen.orientation.lock('landscape').catch(() => {});
+					}
+				}).catch(() => {});
+			} else {
+				document.exitFullscreen().then(() => {
+					if (screen.orientation && screen.orientation.unlock) {
+						screen.orientation.unlock();
+					}
+				}).catch(() => {});
+			}
+		}
+
+		async function togglePiP() {
+			const video = document.getElementById("tvLivePlayer");
+			try {
+				if (document.pictureInPictureElement) {
+					await document.exitPictureInPicture();
+					showToast("Exited Picture-in-Picture (PiP)");
+				} else if (document.pictureInPictureEnabled && !video.disablePictureInPicture) {
+					await video.requestPictureInPicture();
+					showToast("Entered Picture-in-Picture (PiP)");
+				} else {
+					showToast("Picture-in-Picture is not supported in this browser");
+				}
+			} catch (err) {
+				showToast("Unable to start Picture-in-Picture");
+			}
+		}
+
+		function toggleSleepMenu() {
+			document.getElementById("sleepMenu").classList.toggle("show");
+		}
+
+		function setSleepTimer(minutes) {
+			clearTimeout(sleepTimerTimeout);
+			clearInterval(sleepCountdownInterval);
+			const badge = document.getElementById("sleepTimerBadge");
+			document.getElementById("sleepMenu").classList.remove("show");
+
+			if (minutes <= 0) {
+				badge.classList.add("hidden");
+				showToast("Sleep timer disabled");
+				return;
+			}
+
+			sleepEndTime = Date.now() + minutes * 60 * 1000;
+			showToast(`Sleep timer set for ${minutes} minutes`);
+
+			const updateBadge = () => {
+				const diff = Math.max(0, Math.ceil((sleepEndTime - Date.now()) / 60000));
+				if (diff > 0) {
+					badge.textContent = `${diff}m`;
+					badge.classList.remove("hidden");
+				} else {
+					badge.classList.add("hidden");
+					clearInterval(sleepCountdownInterval);
+				}
+			};
+			updateBadge();
+			sleepCountdownInterval = setInterval(updateBadge, 15000);
+
+			sleepTimerTimeout = setTimeout(() => {
+				showToast("Sleep timer reached. Closing Live TV...");
+				closeTV();
+			}, minutes * 60 * 1000);
+		}
+
+		function toggleAudioSubMenu() {
+			document.getElementById("audioSubMenu").classList.toggle("show");
+			updateAudioSubOptions();
+		}
+
+		function updateAudioSubOptions() {
+			const audioBox = document.getElementById("audioOptions");
+			const subBox = document.getElementById("subOptions");
+
+			if (tvHlsInstance && tvHlsInstance.audioTracks?.length) {
+				audioBox.innerHTML = tvHlsInstance.audioTracks.map((tr, idx) => `<div class="quality-option ${tvHlsInstance.audioTrack === idx ? 'active' : ''}" onclick="setAudioTrack(${idx})"><span>${tr.name || tr.lang || 'Track ' + (idx + 1)}</span></div>`).join('');
+			} else {
+				audioBox.innerHTML = `<div class="quality-option active"><span>Default Audio</span></div>`;
+			}
+
+			if (tvHlsInstance && tvHlsInstance.subtitleTracks?.length) {
+				let html = `<div class="quality-option ${tvHlsInstance.subtitleTrack === -1 ? 'active' : ''}" onclick="setSubTrack(-1)"><span>Off</span></div>`;
+				html += tvHlsInstance.subtitleTracks.map((tr, idx) => `<div class="quality-option ${tvHlsInstance.subtitleTrack === idx ? 'active' : ''}" onclick="setSubTrack(${idx})"><span>${tr.name || tr.lang || 'Sub ' + (idx + 1)}</span></div>`).join('');
+				subBox.innerHTML = html;
+			} else {
+				subBox.innerHTML = `<div class="quality-option active"><span>Off</span></div>`;
+			}
+		}
+
+		function setAudioTrack(idx) {
+			if (tvHlsInstance) tvHlsInstance.audioTrack = idx;
+			updateAudioSubOptions();
+			showToast("Audio track updated");
+		}
+
+		function setSubTrack(idx) {
+			if (tvHlsInstance) tvHlsInstance.subtitleTrack = idx;
+			updateAudioSubOptions();
+			showToast("Subtitles updated");
+		}
+
+		function setTVMute(mute) {
+			isTVMuted = mute;
+			const p = document.getElementById("tvLivePlayer");
+			p.muted = isTVMuted;
+			document.getElementById("tvVolIcon").style.display = isTVMuted ? "none" : "block";
+			document.getElementById("tvMuteIcon").style.display = isTVMuted ? "block" : "none";
+			if (!mute) p.volume = currentVolume;
+		}
+
+		function showTVLoading(show, text = "Connecting to live stream...") {
+			const el = document.getElementById("tvLoadingOverlay");
+			if (show) {
+				document.getElementById("tvLoadingText").textContent = text;
+				el.style.display = "flex";
+			} else {
+				el.style.display = "none";
+			}
+		}
+
+		function toggleQualityMenu() {
+			qualityMenuOpen = !qualityMenuOpen;
+			const menu = document.getElementById("qualityMenu");
+			const btn = document.getElementById("qualityBtn");
+			if (qualityMenuOpen) {
+				menu.classList.add("show");
+				btn.classList.add("active-q");
+				updateQualityOptions();
+			} else {
+				closeQualityMenu();
+			}
+		}
+
+		function closeQualityMenu() {
+			qualityMenuOpen = false;
+			document.getElementById("qualityMenu").classList.remove("show");
+			document.getElementById("qualityBtn").classList.remove("active-q");
+		}
+
+		function updateQualityOptions() {
+			const box = document.getElementById("qualityOptions");
+			if (!tvHlsInstance?.levels?.length) {
+				box.innerHTML = `<div class="quality-option active" data-level="-1"><span>Auto</span><svg class="check" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>`;
+				return;
+			}
+			let html = `<div class="quality-option ${preferredQuality === -1 ? 'active' : ''}" data-level="-1" onclick="setQuality(-1)"><span>Auto</span><svg class="check" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>`;
+			const sorted = tvHlsInstance.levels.map((lv, i) => ({ ...lv, idx: i })).sort((a, b) => (b.height || 0) - (a.height || 0));
+			sorted.forEach(lv => {
+				const label = lv.height ? `${lv.height}p` : (lv.bitrate ? Math.round(lv.bitrate / 1000) + ' kbps' : `Level ${lv.idx}`);
+				html += `<div class="quality-option ${preferredQuality === lv.idx ? 'active' : ''}" data-level="${lv.idx}" onclick="setQuality(${lv.idx})"><span>${label}</span><svg class="check" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>`;
+			});
+			box.innerHTML = html;
+		}
+
+		function setQuality(level) {
+			preferredQuality = level;
+			if (tvHlsInstance) tvHlsInstance.currentLevel = level;
+			updateQualityOptions();
+			closeQualityMenu();
+			const label = level === -1 ? 'Auto' : (tvHlsInstance?.levels?.[level]?.height ? tvHlsInstance.levels[level].height + 'p' : 'Custom');
+			showToast(`Video quality set to: ${label}`);
+			haptic();
+		}
+
+		function toggleEPGModal() {
+			const modal = document.getElementById('epg-modal');
+			if (modal.classList.contains('hidden')) {
+				if (!activeTVChannel) return;
+				document.getElementById('epgModalTitle').textContent = `Schedule: ${activeTVChannel.title}`;
+				const now = getNowSec();
+				const content = document.getElementById('epgModalContent');
+				content.innerHTML = activeTVChannel.schedule.map(s => {
+					const active = isInTimeRange(now, timeStrToSec(s.start), timeStrToSec(s.end));
+					return `
+						<div class="p-3.5 rounded-xl ${active ? 'bg-white/15 border border-white/25' : 'bg-surface-200/40 border border-white/5'} flex items-center justify-between">
+							<div>
+								<div class="flex items-center gap-2">
+									<span class="text-[11px] font-mono font-bold text-zinc-400">${s.start} - ${s.end}</span>
+									${active ? '<span class="text-[9px] bg-red-500 text-white font-extrabold px-1.5 py-0.5 rounded">ON AIR</span>' : ''}
+								</div>
+								<div class="text-xs sm:text-sm font-bold text-white mt-0.5">${s.title}</div>
+							</div>
+						</div>
+					`;
+				}).join('');
+				modal.classList.remove('hidden');
+				requestAnimationFrame(() => modal.classList.add('show'));
+			} else {
+				modal.classList.remove('show');
+				setTimeout(() => modal.classList.add('hidden'), 250);
+			}
+		}
+
+		function switchChannelByOffset(offset) {
+			if (!activeTVChannel) return;
+			const idx = CHANNELS_DATA.findIndex(c => c.id === activeTVChannel.id);
+			if (idx < 0) return;
+			switchChannel(CHANNELS_DATA[(idx + offset + CHANNELS_DATA.length) % CHANNELS_DATA.length].id);
+		}
+
+		function renderTVRecommendations(currentId) {
+			const box = document.getElementById('recScroll');
+			const panel = document.getElementById('recPanel');
+			if (!box || !panel) return;
+			const others = CHANNELS_DATA.filter(c => c.id !== currentId);
+			if (!others.length) {
+				panel.classList.add('hidden-rec');
+				return;
+			}
+			panel.classList.remove('hidden-rec');
+			const now = getNowSec();
+			box.innerHTML = others.map(ch => {
+				const prog = getCurrentProgram(ch.schedule, now);
+				return `
+					<div class="rec-card" onclick="switchChannel('${ch.id}')">
+						<div class="rec-card-logo">
+							<img src="${ch.logo}" alt="${ch.title}" onerror="handleCardLogoError(this, '${ch.title.replace(/'/g, "\\'")}')">
+							<span class="hidden text-[10px] font-bold text-zinc-300 text-center px-1">${ch.title}</span>
+						</div>
+						<div class="rec-card-title">${ch.title}</div>
+						<div class="rec-card-cat">${ch.category}</div>
+						<div class="rec-card-live">
+							<span class="dot"></span>
+							<span class="truncate text-[10px]">${prog ? prog.title : 'Commercial Break'}</span>
+						</div>
+					</div>
+				`;
+			}).join('');
+		}
+
+		function switchChannel(id) {
+			if (activeTVChannel?.id === id) return;
+			haptic();
+			if (tvSyncInterval) { clearInterval(tvSyncInterval); tvSyncInterval = null; }
+			if (tvHlsInstance) { tvHlsInstance.destroy(); tvHlsInstance = null; }
+			currentPlayingTvUrl = null;
+			preferredQuality = -1;
+			activeTVChannel = CHANNELS_DATA.find(c => c.id === id);
+			if (!activeTVChannel) return;
+
+			const logoImg = document.getElementById("channelLogo");
+			const fallback = document.getElementById('channelNameFallback');
+			if (logoImg) { logoImg.style.display = 'block'; logoImg.src = activeTVChannel.logo; }
+			if (fallback) { fallback.classList.add('hidden'); fallback.textContent = ''; }
+
+			renderTVRecommendations(id);
+			startTVSync();
+			const p = document.getElementById("tvLivePlayer");
+			setTimeout(() => {
+				setTVMute(false);
+				p.volume = currentVolume;
+				p.play().catch(() => { setTVMute(true); showToast("Tap screen to unmute audio"); });
+			}, 200);
+		}
+
+		function openTV(id) {
+			haptic();
+			activeTVChannel = CHANNELS_DATA.find(c => c.id === id);
+			if (!activeTVChannel) return;
+			const modal = document.getElementById('tv-player-modal');
+			modal.classList.remove('hidden');
+			document.body.style.overflow = 'hidden';
+			requestAnimationFrame(() => modal.classList.add('show'));
+
+			const logoImg = document.getElementById("channelLogo");
+			const fallback = document.getElementById('channelNameFallback');
+			if (logoImg) { logoImg.style.display = 'block'; logoImg.src = activeTVChannel.logo; }
+			if (fallback) { fallback.classList.add('hidden'); fallback.textContent = ''; }
+
+			currentPlayingTvUrl = null;
+			preferredQuality = -1;
+			renderTVRecommendations(id);
+			startTVSync();
+			const p = document.getElementById("tvLivePlayer");
+			document.getElementById("volumeSlider").value = currentVolume;
+			setTimeout(() => {
+				setTVMute(false);
+				p.volume = currentVolume;
+				p.play().catch(() => {
+					setTVMute(true);
+					showToast("Tap screen to unmute TV");
+					modal.addEventListener("click", () => {
+						if (isTVMuted) { setTVMute(false); p.volume = currentVolume; p.play().catch(() => {}); }
+					}, { once: true });
+				});
+			}, 280);
+			const wrap = document.getElementById("tvWrapper");
+			wrap.classList.remove('idle');
+			clearTimeout(tvIdleTimeout);
+			tvIdleTimeout = setTimeout(() => wrap.classList.add('idle'), 4000);
+		}
+
+		function startTVSync() {
+			if (tvSyncInterval) clearInterval(tvSyncInterval);
+			const sync = () => {
+				if (!activeTVChannel) return;
+				const now = getNowSec();
+				const prog = getCurrentProgram(activeTVChannel.schedule, now);
+				const badge = document.getElementById("liveBadge");
+				const tickerText = document.getElementById("tvTickerText");
+
+				if (prog) {
+					if (badge) {
+						if (prog.product) {
+							badge.className = "live-badge !bg-rose-600 !text-white";
+							badge.textContent = "SHOP LIVE";
+						} else {
+							badge.className = "live-badge";
+							badge.textContent = "LIVE";
+						}
+					}
+					document.getElementById("tv-status").textContent = prog.title;
+					updateProductOverlay(prog.product);
+
+					if (tickerText) {
+						const shopNotice = prog.product ? ` 🛒 Flash Offer: ${prog.product.name} for only ${prog.product.price}` : '';
+						tickerText.textContent = `🔴 Now Watching: ${activeTVChannel.title} — Program: ${prog.title}${shopNotice} • Broadcasting 24/7 Live`;
+					}
+					if (prog.tv && prog.tv !== currentPlayingTvUrl) {
+						currentPlayingTvUrl = prog.tv;
+						let offset = 0;
+						const start = timeStrToSec(prog.start);
+						const end = timeStrToSec(prog.end);
+						if (isInTimeRange(now, start, end)) {
+							offset = end > start ? Math.max(0, now - start) : (now >= start ? now - start : 86400 - start + now);
+						}
+						loadAndPlayTVVideo(prog.tv, offset);
+					}
+				} else {
+					updateProductOverlay(null);
+					let ad = null, title = "Commercial Break";
+					if (activeTVChannel.channelAds?.length) {
+						ad = activeTVChannel.channelAds[0];
+						title = ad.title || "Channel Sponsor";
+					} else if (GLOBAL_ADS.length) {
+						ad = GLOBAL_ADS[0];
+						title = ad.title || "Sponsor Break";
+					}
+					if (badge) { badge.className = "ad-badge"; badge.textContent = "AD"; }
+					if (tickerText) {
+						tickerText.textContent = `📢 Commercial Break — ${activeTVChannel.title} • Next program starting shortly`;
+					}
+					if (ad) {
+						document.getElementById("tv-status").textContent = title;
+						if (ad.tv !== currentPlayingTvUrl) {
+							currentPlayingTvUrl = ad.tv;
+							loadAndPlayTVVideo(ad.tv, 0);
+						}
+					} else {
+						document.getElementById("tv-status").textContent = "Off Air";
+						if (currentPlayingTvUrl !== "placeholder") {
+							currentPlayingTvUrl = "placeholder";
+							if (tvHlsInstance) { tvHlsInstance.destroy(); tvHlsInstance = null; }
+							const p = document.getElementById("tvLivePlayer");
+							p.pause(); p.removeAttribute("src"); p.load();
+							showTVLoading(true, "No broadcast signal available");
+						}
+					}
+				}
+			};
+			sync();
+			tvSyncInterval = setInterval(sync, 1000);
+		}
+
+		function updateProductOverlay(product) {
+			const card = document.getElementById('tvProductOverlay');
+			if (!card) return;
+			if (!product) {
+				card.classList.add('hidden');
+				return;
+			}
+			document.getElementById('shopProductTitle').textContent = product.name || 'Featured Offer';
+			document.getElementById('shopProductPrice').textContent = product.price || '$0';
+			
+			const origPriceEl = document.getElementById('shopProductOriginalPrice');
+			if (product.originalPrice) {
+				origPriceEl.textContent = product.originalPrice;
+				origPriceEl.classList.remove('hidden');
+			} else {
+				origPriceEl.classList.add('hidden');
+			}
+
+			const discountEl = document.getElementById('shopProductDiscount');
+			if (product.discount) {
+				discountEl.textContent = product.discount;
+				discountEl.classList.remove('hidden');
+			} else {
+				discountEl.classList.add('hidden');
+			}
+
+			const imgEl = document.getElementById('shopProductImg');
+			if (product.image) {
+				imgEl.src = product.image;
+				imgEl.style.display = 'block';
+			} else {
+				imgEl.style.display = 'none';
+			}
+
+			document.getElementById('shopProductLink').href = product.buyUrl || '#';
+			card.classList.remove('hidden');
+		}
+
+		function toggleProductCard(e) {
+			if (e) e.stopPropagation();
+			const card = document.getElementById('tvProductOverlay');
+			if (card) card.classList.toggle('collapsed');
+		}
+
+		function loadAndPlayTVVideo(url, offset) {
+			const p = document.getElementById("tvLivePlayer");
+			showTVLoading(true, "Connecting to live stream...");
+			if (tvHlsInstance) { tvHlsInstance.destroy(); tvHlsInstance = null; }
+			p.removeAttribute("src"); p.load();
+
+			if (window.Hls && Hls.isSupported() && url.includes('.m3u8')) {
+				tvHlsInstance = new Hls({ lowLatencyMode: true, enableWorker: true, maxBufferLength: 30, startLevel: preferredQuality });
+				tvHlsInstance.loadSource(url);
+				tvHlsInstance.attachMedia(p);
+				tvHlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+					if (preferredQuality !== -1 && preferredQuality < tvHlsInstance.levels.length) tvHlsInstance.currentLevel = preferredQuality;
+					p.play().catch(() => {});
+					updateQualityOptions();
+					updateAudioSubOptions();
+				});
+				tvHlsInstance.on(Hls.Events.BUFFER_APPENDING, () => {
+					showTVLoading(false);
+				});
+				tvHlsInstance.on(Hls.Events.BUFFER_RESET, () => {
+					showTVLoading(true, "Buffering stream...");
+				});
+				tvHlsInstance.on(Hls.Events.ERROR, (e, data) => {
+					if (data.fatal) {
+						tvHlsInstance.destroy(); tvHlsInstance = null;
+						showTVLoading(true, "Stream interrupted. Reconnecting...");
+						setTimeout(() => { if (currentPlayingTvUrl === url) loadAndPlayTVVideo(url, 0); }, 3000);
+					}
+				});
+			} else if (url) {
+				p.src = url; p.load();
+				const go = () => {
+					if (offset > 0 && isFinite(offset)) { try { p.currentTime = offset; } catch (e) {} }
+					p.play().catch(() => {});
+					showTVLoading(false);
+					p.removeEventListener('loadedmetadata', go);
+				};
+				if (p.readyState >= 1) go();
+				else p.addEventListener('loadedmetadata', go);
+				p.addEventListener("canplay", () => showTVLoading(false), { once: true });
+				p.addEventListener("error", () => {
+					showTVLoading(true, "Unable to play this broadcast stream");
+				}, { once: true });
+			}
+		}
+
+		function closeTV() {
+			haptic();
+			closeQualityMenu();
+			clearTimeout(sleepTimerTimeout);
+			clearInterval(sleepCountdownInterval);
+			const badge = document.getElementById("sleepTimerBadge");
+			if (badge) badge.classList.add("hidden");
+
+			const modal = document.getElementById('tv-player-modal');
+			modal.classList.remove('show');
+			document.body.style.overflow = '';
+			if (tvSyncInterval) { clearInterval(tvSyncInterval); tvSyncInterval = null; }
+			currentPlayingTvUrl = null;
+			if (tvHlsInstance) { tvHlsInstance.destroy(); tvHlsInstance = null; }
+			const p = document.getElementById("tvLivePlayer");
+			p.pause(); p.removeAttribute("src"); p.load();
+			activeTVChannel = null;
+			setTimeout(() => modal.classList.add('hidden'), 320);
+		}
+
+		function startLiveClock() {
+			const updateClock = () => {
+				const clockEl = document.getElementById('tvLiveClock');
+				if (clockEl) {
+					const now = new Date();
+					const hrs = String(now.getHours()).padStart(2, '0');
+					const mins = String(now.getMinutes()).padStart(2, '0');
+					const secs = String(now.getSeconds()).padStart(2, '0');
+					clockEl.textContent = `${hrs}:${mins}:${secs}`;
+				}
+			};
+			updateClock();
+			setInterval(updateClock, 1000);
+		}
+
+		// ========== History Management ==========
+		function recordWatchHistory(mediaId, episodeIndex) {
+			STATE.history = STATE.history.filter(entry => entry.id !== mediaId);
+			STATE.history.unshift({
+				id: mediaId,
+				episodeIndex: episodeIndex || 0,
+				updatedAt: Date.now()
+			});
+			if (STATE.history.length > 12) {
+				STATE.history = STATE.history.slice(0, 12);
+			}
+			saveToStorage(STORAGE_KEYS.HISTORY, STATE.history);
+			renderContinueWatching();
+		}
+
+		function clearWatchHistory() {
+			STATE.history = [];
+			STATE.progressMap = {};
+			saveToStorage(STORAGE_KEYS.HISTORY, []);
+			saveToStorage(STORAGE_KEYS.PROGRESS, {});
+			renderContinueWatching();
+			showToast('Watch history cleared');
+		}
+
+		function renderContinueWatching() {
+			const section = document.getElementById('continue-section');
+			const track = document.getElementById('continue-row-track');
+			if (!section || !track) return;
+
+			if (!STATE.history || STATE.history.length === 0 || STATE.searchQuery.trim() !== '' || STATE.activeCategory === 'LiveTV') {
+				section.classList.add('hidden');
+				return;
+			}
+
+			const validEntries = STATE.history
+				.map(h => ({ ...h, item: ALL_MEDIA_SOURCE.find(m => m.id === h.id) }))
+				.filter(h => h.item);
+
+			if (validEntries.length === 0) {
+				section.classList.add('hidden');
+				return;
+			}
+
+			section.classList.remove('hidden');
+			track.innerHTML = validEntries.map(({ item, episodeIndex }) => {
+				const epLabel = item.episodes && item.episodes[episodeIndex]
+					? item.episodes[episodeIndex].name
+					: 'Resume watching';
+				const progKey = `${item.id}_${episodeIndex}`;
+				const prog = STATE.progressMap[progKey];
+				const percent = prog && prog.duration > 0 ? Math.min(98, Math.round((prog.time / prog.duration) * 100)) : 20;
+				const isShort = item.category === 'ShortDramas';
+
+				return `
+					<div onclick="openMedia(${item.id}, ${episodeIndex})" class="shrink-0 w-44 sm:w-52 snap-start cursor-pointer group card-hover" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openMedia(${item.id}, ${episodeIndex})">
+						<div class="bg-surface-100 rounded-xl overflow-hidden border border-white/10 relative flex flex-col shadow-lg">
+							<div class="aspect-video w-full overflow-hidden relative bg-surface-200">
+								<img src="${getUncachedUrl(item.cover)}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://placehold.co/400x225/121215/FFFFFF?text=SAiB'">
+								${isShort ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-extrabold uppercase">Short Drama</span>` : ''}
+								<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+									<div class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
+										<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+									</div>
+								</div>
+								<div class="absolute bottom-0 inset-x-0 h-1 bg-white/20">
+									<div class="h-full ${isShort ? 'bg-rose-500' : 'bg-emerald-400'}" style="width: ${percent}%"></div>
+								</div>
+							</div>
+							<div class="p-2.5">
+								<h4 class="text-xs font-bold text-white truncate">${item.title}</h4>
+								<p class="text-[10px] text-zinc-400 truncate mt-0.5">${epLabel}</p>
+							</div>
+						</div>
+					</div>
+				`;
+			}).join('');
+		}
+
+		// ========== Short Dramas Spotlight Shelf ==========
+		function renderShortDramasShelf() {
+			const section = document.getElementById('short-dramas-section');
+			const track = document.getElementById('short-dramas-track');
+			if (!section || !track) return;
+
+			if (STATE.activeCategory !== 'All' && STATE.activeCategory !== 'ShortDramas') {
+				section.style.display = 'none';
+				return;
+			}
+
+			const shorts = ALL_MEDIA_SOURCE.filter(m => m.category === 'ShortDramas' && matchesSearch(m, STATE.searchQuery));
+			if (shorts.length === 0) {
+				section.style.display = 'none';
+				return;
+			}
+
+			section.style.display = 'block';
+			track.innerHTML = shorts.map((item) => {
+				const totalEps = item.episodes ? item.episodes.length : 1;
+				return `
+					<div onclick="openShortDramaPlayer(${item.id}, 0)" class="shrink-0 w-36 sm:w-44 lg:w-48 snap-start cursor-pointer group card-hover" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openShortDramaPlayer(${item.id}, 0)">
+						<div class="bg-surface-100 rounded-2xl overflow-hidden border border-white/10 relative flex flex-col h-full shadow-xl">
+							<div class="aspect-[9/16] w-full overflow-hidden relative bg-surface-200">
+								<img src="${getUncachedUrl(item.cover)}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="this.src='https://placehold.co/360x640/121215/FFFFFF?text=SAiB+SHORTS'">
+								<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
+								
+								<!-- Center Hover Play Button -->
+								<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/25">
+									<div class="w-11 h-11 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform">
+										<svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+									</div>
+								</div>
+
+								<div class="absolute top-2.5 left-2.5 flex items-center gap-1">
+									<span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-extrabold tracking-wide shadow-md">Short Drama</span>
+								</div>
+
+								<div class="absolute bottom-2.5 inset-x-2.5 flex flex-col gap-1">
+									<div class="flex items-center justify-between text-[10px] text-zinc-300 font-semibold">
+										<span class="px-1.5 py-0.5 rounded bg-black/70 backdrop-blur-sm border border-white/10">${totalEps} Episodes</span>
+									</div>
+									<h3 class="text-xs sm:text-sm font-bold text-white group-hover:text-rose-200 transition-colors line-clamp-2 leading-snug drop-shadow">${item.title}</h3>
+								</div>
+							</div>
+						</div>
+					</div>
+				`;
+			}).join('');
+		}
+
+		function openMedia(id, episodeIndex = 0) {
+			const item = STATE.items.find(i => i.id === id) || ALL_MEDIA_SOURCE.find(i => i.id === id);
+			if (!item) return;
+			if (item.category === 'ShortDramas') {
+				openShortDramaPlayer(id, episodeIndex);
+			} else {
+				openVideo(id, episodeIndex);
+			}
+		}
+
+		// =========================================================================
+		// VERTICAL SHORT DRAMA PLAYER LOGIC
+		// =========================================================================
+		function openShortDramaPlayer(id, startEpisodeIndex = 0) {
+			const drama = ALL_MEDIA_SOURCE.find(i => i.id === id);
+			if (!drama) return;
+
+			SD_STATE.isOpen = true;
+			SD_STATE.drama = drama;
+			SD_STATE.episodeIndex = Math.min(startEpisodeIndex, (drama.episodes?.length || 1) - 1);
+
+			const modal = document.getElementById('short-drama-modal');
+			modal.classList.add('active');
+			document.body.style.overflow = 'hidden';
+
+			document.getElementById('sd-ambient-bg').style.backgroundImage = `url('${getUncachedUrl(drama.cover)}')`;
+			document.getElementById('sd-header-title').innerText = drama.title;
+			document.getElementById('sd-genre-tag').innerText = drama.genreTag || '#ShortDrama #Drama';
+			document.getElementById('sd-synopsis').innerText = drama.synopsis || '';
+
+			buildShortDramaDrawer();
+			bindShortDramaGestures();
+			playShortDramaEpisode(SD_STATE.episodeIndex);
+		}
+
+		function closeShortDramaPlayer() {
+			SD_STATE.isOpen = false;
+			const modal = document.getElementById('short-drama-modal');
+			modal.classList.remove('active');
+			document.body.style.overflow = '';
+			toggleShortDramaDrawer(false);
+
+			const video = document.getElementById('sd-video');
+			const iframeWrap = document.getElementById('sd-iframe-wrap');
+			if (sdHlsInstance) {
+				try { sdHlsInstance.destroy(); } catch (e) {}
+				sdHlsInstance = null;
+			}
+			if (video) {
+				video.pause();
+				video.removeAttribute('src');
+				video.load();
+			}
+			if (iframeWrap) {
+				iframeWrap.innerHTML = '';
+				iframeWrap.classList.add('hidden');
+			}
+			renderContinueWatching();
+		}
+
+		function playShortDramaEpisode(index) {
+			const drama = SD_STATE.drama;
+			if (!drama) return;
+
+			const episodes = drama.episodes && drama.episodes.length > 0
+				? drama.episodes
+				: [{ name: drama.title, url: drama.url }];
+
+			if (index < 0 || index >= episodes.length) return;
+			SD_STATE.episodeIndex = index;
+
+			const ep = episodes[index];
+			const total = episodes.length;
+
+			document.getElementById('sd-ep-pill').innerText = `EP. ${index + 1} / ${total}`;
+			document.getElementById('sd-ep-badge-right').innerText = `EP ${index + 1}`;
+			document.getElementById('sd-ep-title').innerText = ep.name || `Episode ${index + 1}`;
+			document.getElementById('sd-prev-ep-btn').disabled = index === 0;
+			document.getElementById('sd-next-ep-btn').disabled = index >= total - 1;
+
+			document.querySelectorAll('.sd-drawer-ep-btn').forEach((btn, idx) => {
+				if (idx === index) {
+					btn.className = 'sd-drawer-ep-btn py-2.5 rounded-xl bg-rose-500 text-white font-extrabold text-xs border border-rose-400 shadow-lg flex items-center justify-center gap-1';
+				} else {
+					btn.className = 'sd-drawer-ep-btn py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-200 font-semibold text-xs border border-white/10 transition-all';
+				}
+			});
+
+			recordWatchHistory(drama.id, index);
+
+			const loader = document.getElementById('sd-loader');
+			const video = document.getElementById('sd-video');
+			const iframeWrap = document.getElementById('sd-iframe-wrap');
+			loader.style.opacity = '1';
+			loader.style.display = 'flex';
+
+			if (sdHlsInstance) {
+				try { sdHlsInstance.destroy(); } catch (e) {}
+				sdHlsInstance = null;
+			}
+
+			const info = detectStreamInfo(ep.url);
+			const progKey = `${drama.id}_${index}`;
+
+			if (info.type === 'youtube' && info.videoId) {
+				video.pause();
+				video.classList.add('hidden');
+				iframeWrap.classList.remove('hidden');
+				iframeWrap.innerHTML = `<iframe class="w-full h-full border-0" src="https://www.youtube.com/embed/${info.videoId}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+				setTimeout(() => {
+					loader.style.opacity = '0';
+					setTimeout(() => { loader.style.display = 'none'; }, 250);
+				}, 1000);
+				return;
+			}
+
+			iframeWrap.classList.add('hidden');
+			iframeWrap.innerHTML = '';
+			video.classList.remove('hidden');
+			video.muted = SD_STATE.isMuted;
+			video.playbackRate = SD_STATE.playbackRate;
+
+			const formatTime = (sec) => {
+				if (!sec || isNaN(sec)) return '00:00';
+				const m = Math.floor(sec / 60).toString().padStart(2, '0');
+				const s = Math.floor(sec % 60).toString().padStart(2, '0');
+				return `${m}:${s}`;
+			};
+
+			video.ontimeupdate = () => {
+				if (video.duration && !isNaN(video.duration)) {
+					const pct = (video.currentTime / video.duration) * 100;
+					document.getElementById('sd-scrubber').value = pct;
+					document.getElementById('sd-time-current').innerText = formatTime(video.currentTime);
+					document.getElementById('sd-time-total').innerText = formatTime(video.duration);
+
+					STATE.progressMap[progKey] = { time: video.currentTime, duration: video.duration };
+					if (Math.floor(video.currentTime) % 4 === 0) {
+						saveToStorage(STORAGE_KEYS.PROGRESS, STATE.progressMap);
+					}
+				}
+			};
+
+			video.onended = () => {
+				delete STATE.progressMap[progKey];
+				saveToStorage(STORAGE_KEYS.PROGRESS, STATE.progressMap);
+				if (SD_STATE.autoNext && index + 1 < total) {
+					showToast(`Playing Episode ${index + 2} next...`);
+					playShortDramaEpisode(index + 1);
+				} else if (index + 1 >= total) {
+					showToast('You have finished all episodes!');
+				}
+			};
+
+			const targetUrl = getUncachedUrl(info.url);
+			if (info.type === 'hls' && window.Hls && Hls.isSupported()) {
+				sdHlsInstance = new Hls({ enableWorker: true });
+				sdHlsInstance.loadSource(targetUrl);
+				sdHlsInstance.attachMedia(video);
+				sdHlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+					loader.style.opacity = '0';
+					setTimeout(() => { loader.style.display = 'none'; }, 250);
+					video.play().catch(() => {});
+				});
+			} else {
+				video.onloadeddata = () => {
+					loader.style.opacity = '0';
+					setTimeout(() => { loader.style.display = 'none'; }, 250);
+				};
+				video.src = targetUrl;
+				video.play().catch(() => {
+					loader.style.opacity = '0';
+					setTimeout(() => { loader.style.display = 'none'; }, 250);
+				});
+			}
+		}
+
+		function nextShortDramaEpisode() {
+			if (!SD_STATE.drama) return;
+			const total = SD_STATE.drama.episodes?.length || 1;
+			if (SD_STATE.episodeIndex + 1 < total) {
+				playShortDramaEpisode(SD_STATE.episodeIndex + 1);
+			} else {
+				showToast('You have reached the final episode');
+			}
+		}
+
+		function prevShortDramaEpisode() {
+			if (!SD_STATE.drama) return;
+			if (SD_STATE.episodeIndex > 0) {
+				playShortDramaEpisode(SD_STATE.episodeIndex - 1);
+			} else {
+				showToast('Already on Episode 1');
+			}
+		}
+
+		function seekShortDrama(percentVal) {
+			const video = document.getElementById('sd-video');
+			if (video && video.duration && !isNaN(video.duration)) {
+				video.currentTime = (parseFloat(percentVal) / 100) * video.duration;
+			}
+		}
+
+		function cycleShortDramaSpeed() {
+			const speeds = [1.0, 1.25, 1.5, 2.0];
+			const nextIdx = (speeds.indexOf(SD_STATE.playbackRate) + 1) % speeds.length;
+			SD_STATE.playbackRate = speeds[nextIdx];
+			const video = document.getElementById('sd-video');
+			if (video) video.playbackRate = SD_STATE.playbackRate;
+			document.getElementById('sd-speed-btn').innerText = `${SD_STATE.playbackRate.toFixed(SD_STATE.playbackRate % 1 === 0 ? 1 : 2)}x`;
+			showToast(`Playback speed: ${SD_STATE.playbackRate}x`);
+		}
+
+		function toggleShortDramaAutoNext() {
+			SD_STATE.autoNext = !SD_STATE.autoNext;
+			const circle = document.getElementById('sd-autonext-circle');
+			const label = document.getElementById('sd-autonext-label');
+			if (SD_STATE.autoNext) {
+				circle.className = 'w-11 h-11 rounded-full bg-rose-500/80 backdrop-blur-md border border-rose-400/50 flex items-center justify-center transition-transform group-active:scale-90 shadow-lg';
+				label.innerText = 'Auto: ON';
+				label.className = 'text-[10px] font-bold text-rose-300 drop-shadow';
+				showToast('Auto-play next episode enabled');
+			} else {
+				circle.className = 'w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform group-active:scale-90 shadow-lg';
+				label.innerText = 'Auto: OFF';
+				label.className = 'text-[10px] font-bold text-zinc-300 drop-shadow';
+				showToast('Auto-play next episode disabled');
+			}
+		}
+
+		function toggleShortDramaMute() {
+			SD_STATE.isMuted = !SD_STATE.isMuted;
+			const video = document.getElementById('sd-video');
+			if (video) video.muted = SD_STATE.isMuted;
+			const icon = document.getElementById('sd-mute-icon');
+			const label = document.getElementById('sd-mute-label');
+			if (SD_STATE.isMuted) {
+				icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>`;
+				label.innerText = 'Muted';
+			} else {
+				icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>`;
+				label.innerText = 'Sound';
+			}
+		}
+
+		function buildShortDramaDrawer() {
+			const drama = SD_STATE.drama;
+			if (!drama) return;
+			const episodes = drama.episodes || [{ name: drama.title, url: drama.url }];
+			document.getElementById('sd-drawer-title').innerText = drama.title;
+			document.getElementById('sd-drawer-subtitle').innerText = `${episodes.length} Episodes • Tap to select`;
+
+			const grid = document.getElementById('sd-drawer-grid');
+			grid.innerHTML = episodes.map((ep, idx) => `
+				<button onclick="selectShortDramaEpisodeFromDrawer(${idx})" class="sd-drawer-ep-btn py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-zinc-200 font-semibold text-xs border border-white/10 transition-all">
+					${idx + 1}
+				</button>
+			`).join('');
+		}
+
+		function selectShortDramaEpisodeFromDrawer(idx) {
+			toggleShortDramaDrawer(false);
+			playShortDramaEpisode(idx);
+		}
+
+		function toggleShortDramaDrawer(open) {
+			const backdrop = document.getElementById('sd-drawer-backdrop');
+			const drawer = document.getElementById('sd-episode-drawer');
+			if (open) {
+				backdrop.classList.remove('hidden');
+				requestAnimationFrame(() => {
+					drawer.classList.remove('translate-y-full');
+				});
+			} else {
+				drawer.classList.add('translate-y-full');
+				setTimeout(() => {
+					backdrop.classList.add('hidden');
+				}, 280);
+			}
+		}
+
+		function bindShortDramaGestures() {
+			const viewport = document.getElementById('sd-viewport');
+			if (!viewport || viewport.dataset.gesturesBound) return;
+			viewport.dataset.gesturesBound = 'true';
+
+			let touchStartY = 0;
+
+			viewport.addEventListener('touchstart', (e) => {
+				touchStartY = e.changedTouches[0].screenY;
+			}, { passive: true });
+
+			viewport.addEventListener('touchend', (e) => {
+				const touchEndY = e.changedTouches[0].screenY;
+				const diffY = touchStartY - touchEndY;
+				if (Math.abs(diffY) > 55) {
+					if (diffY > 0) nextShortDramaEpisode();
+					else prevShortDramaEpisode();
+				}
+			}, { passive: true });
+
+			viewport.addEventListener('click', () => {
+				const video = document.getElementById('sd-video');
+				const indicator = document.getElementById('sd-play-indicator');
+				if (video && !video.classList.contains('hidden')) {
+					if (video.paused) {
+						video.play().catch(() => {});
+						indicator.style.opacity = '0';
+					} else {
+						video.pause();
+						indicator.style.opacity = '1';
+					}
+				}
+			});
+		}
+
+		// ========== Search & Sort Helpers ==========
+		function debounce(func, wait) {
+			let timeout;
+			return function(...args) {
+				clearTimeout(timeout);
+				timeout = setTimeout(() => func.apply(this, args), wait);
+			};
+		}
+
+		function normalizeText(str) {
+			return (str || '').toString().toLowerCase().trim().replace(/\s+/g, ' ');
+		}
+
+		function matchesSearch(item, query) {
+			if (!query || !query.trim()) return true;
+
+			const q = normalizeText(query);
+			const words = q.split(' ').filter(w => w.length > 0);
+			if (words.length === 0) return true;
+
+			let searchable = [
+				item.title || '',
+				item.category || '',
+				item.hotBadge || '',
+				item.genreTag || '',
+				item.synopsis || ''
+			];
+
+			if (item.episodes && Array.isArray(item.episodes)) {
+				item.episodes.forEach(ep => {
+					if (ep && ep.name) searchable.push(ep.name);
+				});
+			}
+
+			const fullText = normalizeText(searchable.join(' '));
+			return words.every(word => fullText.includes(word));
+		}
+
+		function getCategoryLabel(cat) {
+			const map = {
+				'All': 'All',
+				'LiveTV': 'Live TV',
+				'ShortDramas': 'Short Dramas',
+				'Movies': 'Movies',
+				'Series': 'Series',
+				'Cartoons': 'Animation'
+			};
+			return map[cat] || cat;
+		}
+
+		const debouncedSearch = debounce((val) => {
+			STATE.searchQuery = val;
+			const clearBtn = document.getElementById('main-clear');
+			const kbdHint = document.getElementById('search-kbd-hint');
+			if (val.trim() !== '') {
+				clearBtn.classList.remove('opacity-0', 'pointer-events-none');
+				if (kbdHint) kbdHint.classList.add('opacity-0');
+			} else {
+				clearBtn.classList.add('opacity-0', 'pointer-events-none');
+				if (kbdHint) kbdHint.classList.remove('opacity-0');
+			}
+			renderTVChannels();
+			renderContinueWatching();
+			renderShortDramasShelf();
+			renderGrid(true);
+		}, 180);
+
+		function clearSearch() {
+			const input = document.getElementById('main-search');
+			if (input) {
+				input.value = '';
+				input.focus();
+			}
+			debouncedSearch('');
+		}
+
+		function handleSortChange(val) {
+			STATE.sortBy = val;
+			if (val === 'random') {
+				STATE.items = shuffleArray(ALL_MEDIA_SOURCE);
+			} else if (val === 'newest') {
+				STATE.items = [...ALL_MEDIA_SOURCE].sort((a, b) => b.id - a.id);
+			} else if (val === 'az') {
+				STATE.items = [...ALL_MEDIA_SOURCE].sort((a, b) => a.title.localeCompare(b.title));
+			}
+			renderGrid(true);
+		}
+
+		function resetView() {
+			clearSearch();
+			STATE.sortBy = 'random';
+			activeTVSubCategory = 'All';
+			renderTVSubCategories();
+			const sortSelect = document.getElementById('sort-select');
+			if (sortSelect) sortSelect.value = 'random';
+			STATE.items = shuffleArray(ALL_MEDIA_SOURCE);
+			STATE.featuredItems = buildFeaturedSlides();
+			STATE.hotItems = ALL_MEDIA_SOURCE.filter(i => i.isHot);
+			initHeroSlider();
+			filterCategory('All');
+			document.getElementById('main-container').scrollTo({ top: 0, behavior: 'smooth' });
+		}
+
+		/* --- Skeletons & Initializers --- */
+		function renderHeroSkeleton() {
+			const slidesWrapper = document.getElementById('hero-slides');
+			if (!slidesWrapper) return;
+			slidesWrapper.innerHTML = `
+				<div class="absolute inset-0 skeleton-shimmer flex flex-col justify-end p-6 sm:p-10 lg:p-12">
+					<div class="w-24 h-5 rounded-full bg-white/10 mb-3 skeleton-shimmer"></div>
+					<div class="w-3/4 sm:w-1/2 h-8 sm:h-10 rounded-lg bg-white/10 mb-4 skeleton-shimmer"></div>
+					<div class="w-32 h-10 rounded-full bg-white/10 skeleton-shimmer"></div>
+				</div>
+			`;
+		}
+
+		function renderGridSkeleton(count = 12) {
+			const grid = document.getElementById('media-grid');
+			if (!grid) return;
+			grid.innerHTML = Array(count).fill(0).map(() => `
+				<div class="bg-surface-100 rounded-xl overflow-hidden border border-white/5 relative flex flex-col h-full animate-pulse">
+					<div class="aspect-[2/3] w-full skeleton-shimmer relative">
+						<div class="absolute top-2.5 right-2.5 w-12 h-4 rounded-md bg-white/10"></div>
+					</div>
+					<div class="p-3 space-y-2">
+						<div class="h-3.5 bg-white/10 rounded-md w-5/6 skeleton-shimmer"></div>
+						<div class="h-3.5 bg-white/10 rounded-md w-1/2 skeleton-shimmer"></div>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		function renderEpisodesSkeleton(count = 3) {
+			const epList = document.getElementById('vm-episodes');
+			if (!epList) return;
+			epList.innerHTML = Array(count).fill(0).map(() => `
+				<div class="w-full h-12 bg-surface-100 border border-white/5 rounded-xl p-3 flex items-center justify-between skeleton-shimmer">
+					<div class="h-4 bg-white/10 rounded-md w-2/3"></div>
+					<div class="w-4 h-4 bg-white/10 rounded-full"></div>
+				</div>
+			`).join('');
+		}
+
+		function renderRecommendedPosters(currentMediaId) {
+			const listEl = document.getElementById('vm-recommended-list');
+			if (!listEl) return;
+			const filtered = ALL_MEDIA_SOURCE.filter(item => item.id !== currentMediaId);
+			const recommended = shuffleArray(filtered).slice(0, 6);
+
+			listEl.innerHTML = recommended.map(item => `
+				<div onclick="openMedia(${item.id})" class="group cursor-pointer rounded-xl bg-surface-100 overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-300 active:scale-95 shadow-lg flex flex-col" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openMedia(${item.id})">
+					<div class="aspect-[2/3] w-full relative overflow-hidden bg-surface-200">
+						<img src="${getUncachedUrl(item.cover)}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://placehold.co/300x450/121215/FFFFFF?text=SAiB'">
+						<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+						<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/10 text-[8px] font-bold text-zinc-300 uppercase">${getCategoryLabel(item.category)}</span>
+					</div>
+					<div class="p-2 flex-1 flex items-center">
+						<h5 class="text-[11px] font-semibold text-zinc-200 group-hover:text-white line-clamp-2 leading-tight">${item.title}</h5>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		function renderHotRow() {
+			const track = document.getElementById('hot-row-track');
+			const hotSection = document.getElementById('hot-section');
+			if (!track || !hotSection) return;
+
+			if (STATE.activeCategory === 'LiveTV') {
+				hotSection.style.display = 'none';
+				return;
+			}
+
+			const filteredHot = STATE.hotItems.filter(item => {
+				const matchesCat = STATE.activeCategory === 'All' || item.category === STATE.activeCategory;
+				return matchesCat && matchesSearch(item, STATE.searchQuery);
+			});
+
+			if (filteredHot.length === 0) {
+				hotSection.style.display = 'none';
+				return;
+			}
+
+			hotSection.style.display = 'block';
+			track.innerHTML = filteredHot.map((item, index) => `
+				<div onclick="openMedia(${item.id})" class="shrink-0 w-36 sm:w-44 lg:w-48 snap-start cursor-pointer group card-hover" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openMedia(${item.id})">
+					<div class="bg-surface-100 rounded-xl overflow-hidden border border-white/10 relative flex flex-col h-full shadow-xl">
+						<div class="aspect-[2/3] w-full overflow-hidden relative bg-surface-200">
+							<img src="${getUncachedUrl(item.cover)}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="this.src='https://placehold.co/400x600/121215/FFFFFF?text=SAiB'">
+							<div class="absolute inset-0 bg-gradient-to-t from-surface-100 via-transparent to-transparent opacity-80"></div>
+							<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30">
+								<div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shadow-xl">
+									<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+								</div>
+							</div>
+							<div class="absolute top-2 left-2 px-2 py-0.5 rounded-md ${item.category === 'ShortDramas' ? 'bg-rose-500 text-white' : 'bg-white text-black'} text-[10px] sm:text-xs font-black tracking-wider uppercase shadow-md flex items-center">${item.hotBadge || `TOP ${index + 1}`}</div>
+						</div>
+						<div class="p-3 flex-1 flex flex-col justify-between">
+							<h3 class="text-xs sm:text-sm font-bold text-zinc-100 group-hover:text-white transition-colors duration-300 line-clamp-2 leading-snug">${item.title}</h3>
+						</div>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		function scrollHotRow(direction) {
+			const track = document.getElementById('hot-row-track');
+			if (track) {
+				const scrollAmount = track.clientWidth * 0.75;
+				track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+			}
+		}
+
+		function initHeroSlider() {
+			const slidesWrapper = document.getElementById('hero-slides');
+			const dotsWrapper = document.getElementById('hero-dots');
+			if (!slidesWrapper || !dotsWrapper) return;
+
+			STATE.currentSlide = 0;
+
+			slidesWrapper.innerHTML = STATE.featuredItems.map((item, idx) => {
+				const isTV = item.isTV;
+				const isShort = item.category === 'ShortDramas';
+				const badgeClass = isTV ? 'bg-red-600 text-white' : (isShort ? 'bg-rose-500 text-white' : 'bg-white text-black');
+				const badgeText = isTV ? `ON AIR • ${item.category}` : `FEATURED • ${getCategoryLabel(item.category)}`;
+				const actionCall = isTV ? `openTV('${item.tvId}')` : `openMedia(${item.id})`;
+				const btnLabel = isTV ? 'Watch Live TV' : (isShort ? 'Watch Short Drama' : 'Watch Now');
+
+				return `
+				<div class="slide-item absolute inset-0 ${idx === 0 ? 'opacity-100 z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'}">
+					<img src="${getUncachedUrl(item.cover)}" alt="${item.title}" class="w-full h-full object-cover object-center" loading="${idx === 0 ? 'eager' : 'lazy'}" onerror="this.src='https://placehold.co/1200x600/121215/FFFFFF?text=SAiB+FEATURED'">
+					<div class="absolute inset-0 bg-gradient-to-t from-darkbg via-darkbg/50 to-transparent"></div>
+					<div class="absolute inset-0 bg-gradient-to-r from-darkbg/90 via-darkbg/40 to-transparent"></div>
+					<div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 lg:p-12 flex flex-col justify-end max-w-2xl">
+						<span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full ${badgeClass} backdrop-blur-md font-extrabold text-[10px] sm:text-xs uppercase tracking-widest w-max mb-2 sm:mb-3 shadow-lg">
+							${isTV ? '<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>' : ''}
+							<span>${badgeText}</span>
+						</span>
+						<h1 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3 sm:mb-4 drop-shadow-md">${item.title}</h1>
+						<div class="flex items-center gap-3">
+							<button onclick="${actionCall}" class="px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm flex items-center gap-2 transition-all duration-300 shadow-xl hover:scale-105 active:scale-95 w-max">
+								<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+								${btnLabel}
+							</button>
+						</div>
+					</div>
+				</div>
+			`}).join('');
+
+			dotsWrapper.innerHTML = STATE.featuredItems.map((_, idx) => `
+				<button onclick="goToSlide(${idx})" class="dot-btn h-2 rounded-full transition-all duration-500 ease-out ${idx === 0 ? 'w-6 bg-white' : 'w-2 bg-white/30 hover:bg-white/60'}" aria-label="Go to slide ${idx + 1}" role="tab" aria-selected="${idx === 0}"></button>
+			`).join('');
+
+			setupSwipeGestures();
+			startSliderAutoPlay();
+		}
+
+		function updateSlideUI() {
+			const slides = document.querySelectorAll('.slide-item');
+			const dots = document.querySelectorAll('.dot-btn');
+
+			slides.forEach((slide, idx) => {
+				if (idx === STATE.currentSlide) {
+					slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+					slide.classList.add('opacity-100', 'z-10', 'pointer-events-auto');
+				} else {
+					slide.classList.remove('opacity-100', 'z-10', 'pointer-events-auto');
+					slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+				}
+			});
+
+			dots.forEach((dot, idx) => {
+				if (idx === STATE.currentSlide) {
+					dot.classList.remove('w-2', 'bg-white/30');
+					dot.classList.add('w-6', 'bg-white');
+					dot.setAttribute('aria-selected', 'true');
+				} else {
+					dot.classList.remove('w-6', 'bg-white');
+					dot.classList.add('w-2', 'bg-white/30');
+					dot.setAttribute('aria-selected', 'false');
+				}
+			});
+		}
+
+		function moveSlide(direction) {
+			clearInterval(STATE.sliderInterval);
+			STATE.currentSlide = (STATE.currentSlide + direction + STATE.featuredItems.length) % STATE.featuredItems.length;
+			updateSlideUI();
+			startSliderAutoPlay();
+		}
+
+		function goToSlide(index) {
+			clearInterval(STATE.sliderInterval);
+			STATE.currentSlide = index;
+			updateSlideUI();
+			startSliderAutoPlay();
+		}
+
+		function startSliderAutoPlay() {
+			clearInterval(STATE.sliderInterval);
+			STATE.sliderInterval = setInterval(() => {
+				STATE.currentSlide = (STATE.currentSlide + 1) % STATE.featuredItems.length;
+				updateSlideUI();
+			}, 6000);
+		}
+
+		function setupSwipeGestures() {
+			const container = document.getElementById('hero-slider-container');
+			if (!container || container.dataset.swipeBound) return;
+			container.dataset.swipeBound = 'true';
+			let touchStartX = 0;
+			let touchEndX = 0;
+
+			container.addEventListener('touchstart', e => {
+				touchStartX = e.changedTouches[0].screenX;
+			}, { passive: true });
+
+			container.addEventListener('touchend', e => {
+				touchEndX = e.changedTouches[0].screenX;
+				const diff = touchStartX - touchEndX;
+				if (Math.abs(diff) > 40) {
+					if (diff > 0) moveSlide(1);
+					else moveSlide(-1);
+				}
+			}, { passive: true });
+		}
+
+		function renderGrid(showSkeletonFirst = false) {
+			const grid = document.getElementById('media-grid');
+			const countEl = document.getElementById('media-count');
+			const vodWrapper = document.getElementById('vod-catalog-wrapper');
+			if (!grid || !vodWrapper) return;
+
+			renderTVChannels();
+			renderContinueWatching();
+			renderShortDramasShelf();
+			renderHotRow();
+
+			if (STATE.activeCategory === 'LiveTV') {
+				vodWrapper.style.display = 'none';
+				return;
+			}
+			vodWrapper.style.display = 'block';
+
+			if (showSkeletonFirst) {
+				renderGridSkeleton();
+				setTimeout(() => {
+					executeGridRender(grid, countEl);
+				}, 200);
+			} else {
+				executeGridRender(grid, countEl);
+			}
+		}
+
+		function executeGridRender(grid, countEl) {
+			const filtered = STATE.items.filter(item => {
+				const matchesCat = STATE.activeCategory === 'All' || item.category === STATE.activeCategory;
+				return matchesCat && matchesSearch(item, STATE.searchQuery);
+			});
+
+			countEl.innerText = `${filtered.length} ${filtered.length === 1 ? 'Title' : 'Titles'}`;
+
+			if (filtered.length === 0) {
+				grid.innerHTML = `
+					<div class="col-span-full py-16 text-center">
+						<div class="w-16 h-16 mx-auto mb-3 text-zinc-600 border border-zinc-800 rounded-full flex items-center justify-center">
+							<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+						</div>
+						<p class="text-sm text-zinc-400 font-medium">No matching content found</p>
+						<p class="text-xs text-zinc-500 mt-1">Try searching with different keywords or changing categories</p>
+					</div>
+				`;
+				return;
+			}
+
+			grid.innerHTML = filtered.map((item) => {
+				const isShort = item.category === 'ShortDramas';
+				const epBadge = item.episodes && item.episodes.length > 1
+					? `<span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md ${isShort ? 'bg-rose-500 text-white' : 'bg-white/95 text-black'} text-[10px] font-extrabold uppercase shadow-md">${item.episodes.length} Episodes</span>`
+					: '';
+				return `
+				<div onclick="openMedia(${item.id})" class="group cursor-pointer card-hover" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openMedia(${item.id})">
+					<div class="bg-surface-100 rounded-xl overflow-hidden border border-white/10 relative flex flex-col h-full shadow-lg">
+						<div class="aspect-[2/3] w-full overflow-hidden relative bg-surface-200">
+							<img src="${getUncachedUrl(item.cover)}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" onerror="this.src='https://placehold.co/400x600/121215/FFFFFF?text=SAiB'">
+							<div class="absolute inset-0 bg-gradient-to-t from-surface-100 via-transparent to-transparent opacity-85"></div>
+							<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30">
+								<div class="w-10 h-10 rounded-full ${isShort ? 'bg-rose-500 text-white' : 'bg-white text-black'} flex items-center justify-center shadow-xl transform scale-90 group-hover:scale-100 transition-transform">
+									<svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+								</div>
+							</div>
+							<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md ${isShort ? 'bg-rose-500/90 text-white border-rose-400/30' : 'bg-black/80 text-zinc-200 border-white/10'} backdrop-blur-md border text-[10px] font-semibold uppercase shadow-md">${getCategoryLabel(item.category)}</span>
+							${epBadge}
+						</div>
+						<div class="p-3 flex-1 flex flex-col justify-between">
+							<h3 class="text-xs sm:text-sm font-semibold text-zinc-200 group-hover:text-white transition-colors duration-300 line-clamp-2 leading-snug">${item.title}</h3>
+						</div>
+					</div>
+				</div>
+			`}).join('');
+		}
+
+		function filterCategory(cat) {
+			haptic();
+			STATE.activeCategory = cat;
+
+			document.querySelectorAll('.hdr-cat-btn').forEach(btn => {
+				const isActive = btn.dataset.cat === cat;
+				btn.className = isActive
+					? 'hdr-cat-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black shadow-md shadow-white/10 flex items-center gap-1.5'
+					: 'hdr-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5';
+				btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+			});
+
+			document.querySelectorAll('.cat-btn').forEach(btn => {
+				const isActive = btn.dataset.cat === cat;
+				btn.className = isActive
+					? 'cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold shrink-0 bg-white text-black shadow-md shadow-white/10 flex items-center gap-1.5'
+					: 'cat-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0 bg-surface-100 hover:bg-surface-200 text-zinc-300 border border-white/10 flex items-center gap-1.5';
+				btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+			});
+
+			const catTitles = {
+				'All': 'All Titles',
+				'LiveTV': 'Live TV Channels',
+				'ShortDramas': 'Short Dramas',
+				'Movies': 'Movies',
+				'Series': 'Series',
+				'Cartoons': 'Animation'
+			};
+
+			const titleEl = document.getElementById('section-title');
+			if (titleEl) {
+				titleEl.innerHTML = `<span class="w-1.5 h-5 ${cat === 'ShortDramas' ? 'bg-rose-500' : 'bg-white'} rounded-full" aria-hidden="true"></span> ${catTitles[cat] || cat}`;
+			}
+			renderGrid(true);
+		}
+
+		/* --- Stream Detection & Landscape Playback Flow --- */
+		function detectStreamInfo(url) {
+			if (!url) return { type: 'none', url: null };
+			const lower = url.toLowerCase();
+
+			if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
+				let vid = null;
+				try {
+					if (url.includes('youtu.be/')) {
+						vid = url.split('youtu.be/')[1].split(/[?&]/)[0];
+					} else if (url.includes('v=')) {
+						vid = url.split('v=')[1].split('&')[0];
+					} else if (url.includes('/embed/')) {
+						vid = url.split('/embed/')[1].split(/[?&]/)[0];
+					}
+				} catch (e) {}
+				return { type: 'youtube', videoId: vid, url };
+			}
+
+			if (lower.includes('/embed/') || lower.includes('play.gumlet.io') || lower.includes('player.')) {
+				return { type: 'iframe', url };
+			}
+
+			if (lower.includes('.m3u8')) {
+				return { type: 'hls', url };
+			}
+
+			return { type: 'direct', url };
+		}
+
+		function updateServerUI() {
+			const dot = document.getElementById('server-dot');
+			const label = document.getElementById('server-label');
+			if (!dot || !label) return;
+			if (STATE.activeServer === 'primary') {
+				dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+				label.innerText = 'Server 1';
+			} else {
+				dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+				label.innerText = 'Server 2 (Backup)';
+			}
+		}
+
+		function toggleServer() {
+			if (isAdPlaying || !STATE.currentPlayingItem) return;
+			const item = STATE.currentPlayingItem;
+			const ep = (item.episodes && item.episodes[STATE.currentEpisodeIndex])
+				? item.episodes[STATE.currentEpisodeIndex]
+				: { url: item.url, backupUrl: item.backupUrl };
+
+			if (STATE.activeServer === 'primary') {
+				if (!ep.backupUrl && !item.backupUrl) {
+					showToast('No backup server available for this title');
+					return;
+				}
+				STATE.activeServer = 'backup';
+				STATE.hasTriedFallback = true;
+			} else {
+				STATE.activeServer = 'primary';
+			}
+
+			updateServerUI();
+			const targetUrl = STATE.activeServer === 'primary'
+				? (ep.url || item.url)
+				: (ep.backupUrl || item.backupUrl);
+
+			showToast(`Switched to ${STATE.activeServer === 'primary' ? 'Server 1' : 'Server 2 (Backup)'}`);
+			prepareStream(targetUrl);
+			startPreparedVideo();
+		}
+
+		function retryCurrentStream() {
+			if (!STATE.currentPlayingItem) return;
+			const item = STATE.currentPlayingItem;
+			const ep = (item.episodes && item.episodes[STATE.currentEpisodeIndex])
+				? item.episodes[STATE.currentEpisodeIndex]
+				: { url: item.url, backupUrl: item.backupUrl };
+
+			if (STATE.activeServer === 'primary' && (ep.backupUrl || item.backupUrl)) {
+				STATE.activeServer = 'backup';
+			} else {
+				STATE.activeServer = 'primary';
+			}
+			updateServerUI();
+			const targetUrl = STATE.activeServer === 'primary'
+				? (ep.url || item.url)
+				: (ep.backupUrl || item.backupUrl);
+
+			prepareStream(targetUrl);
+			startPreparedVideo();
+		}
+
+		function openVideo(id, startEpisodeIndex = 0) {
+			const item = STATE.items.find(i => i.id === id) || ALL_MEDIA_SOURCE.find(i => i.id === id);
+			if (!item) return;
+
+			if (isAdPlaying) return;
+
+			STATE.currentPlayingItem = item;
+			STATE.currentEpisodeIndex = startEpisodeIndex;
+			STATE.activeServer = 'primary';
+			STATE.hasTriedFallback = false;
+
+			document.getElementById('vm-title').innerText = item.title;
+			updateServerUI();
+
+			const modal = document.getElementById('video-modal');
+			modal.classList.add('active');
+			document.body.style.overflow = 'hidden';
+
+			const epList = document.getElementById('vm-episodes');
+			const epCount = document.getElementById('vm-count');
+
+			renderEpisodesSkeleton(item.episodes ? item.episodes.length : 1);
+			renderRecommendedPosters(item.id);
+			cleanupPlayers();
+
+			setTimeout(() => {
+				if (item.episodes && item.episodes.length > 0) {
+					const safeIdx = Math.min(startEpisodeIndex, item.episodes.length - 1);
+					epCount.innerText = `${item.episodes.length} ${item.episodes.length === 1 ? 'Episode' : 'Episodes'}`;
+					epList.innerHTML = item.episodes.map((ep, idx) => `
+						<button onclick="playEpisodeByIndex(${idx}, this, false)" class="ep-btn w-full p-3 bg-surface-100 hover:bg-surface-200 border border-white/5 rounded-xl text-left text-xs sm:text-sm font-medium text-zinc-200 transition-all duration-300 flex items-center justify-between group active:scale-[0.98]">
+							<span class="truncate pr-2">${ep.name}</span>
+							<svg class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors duration-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+						</button>
+					`).join('');
+					playEpisodeByIndex(safeIdx, epList.children[safeIdx], false);
+				} else {
+					epCount.innerText = "1 Episode";
+					epList.innerHTML = `
+						<button onclick="playEpisodeByIndex(0, this, false)" class="ep-btn w-full p-3 bg-surface-100 hover:bg-surface-200 border border-white/5 rounded-xl text-left text-xs sm:text-sm font-medium text-zinc-200 transition-all duration-300 flex items-center justify-between group active:scale-[0.98]">
+							<span class="truncate pr-2">${item.title}</span>
+							<svg class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors duration-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+						</button>
+					`;
+					playEpisodeByIndex(0, epList.firstElementChild, false);
+				}
+			}, 200);
+		}
+
+		function playEpisodeByIndex(index, btnElement, skipAds = false) {
+			const item = STATE.currentPlayingItem;
+			if (!item || isAdPlaying) return;
+
+			STATE.currentEpisodeIndex = index;
+			STATE.activeServer = 'primary';
+			STATE.hasTriedFallback = false;
+			updateServerUI();
+
+			let epObj = null;
+			if (item.episodes && item.episodes.length > index) {
+				epObj = item.episodes[index];
+				document.getElementById('vm-ep-subtitle').innerText = epObj.name;
+			} else {
+				epObj = { name: item.title, url: item.url, backupUrl: item.backupUrl };
+				document.getElementById('vm-ep-subtitle').innerText = getCategoryLabel(item.category);
+			}
+
+			recordWatchHistory(item.id, index);
+
+			const playUrl = epObj.url || item.url;
+			
+			document.querySelectorAll('.ep-btn').forEach((btn, idx) => {
+				if (idx === index || btn === btnElement) {
+					btn.className = 'ep-btn w-full p-3 bg-white/10 border-white/30 text-white font-semibold rounded-xl text-left text-xs sm:text-sm transition-all duration-300 flex items-center justify-between group shadow-lg active:scale-[0.98]';
+				} else {
+					btn.className = 'ep-btn w-full p-3 bg-surface-100 hover:bg-surface-200 border border-white/5 rounded-xl text-left text-xs sm:text-sm font-medium text-zinc-300 transition-all duration-300 flex items-center justify-between group active:scale-[0.98]';
+				}
+			});
+
+			prepareStream(playUrl);
+
+			if (skipAds) {
+				startPreparedVideo();
+			} else {
+				startThreeAdsSequence(() => {
+					startPreparedVideo();
+				});
+			}
+		}
+
+		function prepareStream(url) {
+			const embedContainer = document.getElementById('embed-player-container');
+			const stdPlayer = document.getElementById('std-player');
+
+			cleanupPlayers();
+			showStatusOverlay('Preparing Stream...', 'Please wait a moment...', true);
+
+			const info = detectStreamInfo(url);
+			preparedPlayUrl = info.url;
+			preparedStreamType = info.type;
+			preparedVideoId = info.videoId || null;
+
+			if (info.type === 'youtube' || info.type === 'iframe') {
+				stdPlayer.classList.add('hidden');
+				embedContainer.classList.remove('hidden');
+				embedContainer.innerHTML = '';
+			} else if (info.type === 'hls' || info.type === 'direct') {
+				embedContainer.classList.add('hidden');
+				embedContainer.innerHTML = '';
+				stdPlayer.classList.remove('hidden');
+			} else {
+				showStatusOverlay('Video Source Unavailable', 'No playable link found for this title', false, true);
+			}
+		}
+
+		function startThreeAdsSequence(onAllAdsFinished) {
+			if (isAdPlaying) return;
+			isAdPlaying = true;
+			pendingMediaPlayback = onAllAdsFinished;
+			currentAdQueue = shuffleArray(ADS_DATABASE).slice(0, TOTAL_ADS_PER_VIEW);
+			currentAdIndex = 0;
+
+			const adOverlay = document.getElementById('ads-overlay');
+			adOverlay.classList.remove('hidden');
+
+			const adVideoPlayer = document.getElementById('ad-video-player');
+			adVideoPlayer.onended = () => nextAd();
+			adVideoPlayer.onerror = () => nextAd();
+
+			displayAdInQueue(currentAdIndex);
+		}
+
+		function displayAdInQueue(index) {
+			if (index >= currentAdQueue.length) {
+				finishAdsSequence();
+				return;
+			}
+
+			const currentAd = currentAdQueue[index];
+			const adVideoPlayer = document.getElementById('ad-video-player');
+			const adBannerContainer = document.getElementById('ad-banner-container');
+			const adBannerImg = document.getElementById('ad-banner-img');
+			const adTextContainer = document.getElementById('ad-text-container');
+			const adTextTitle = document.getElementById('ad-text-title');
+			const adTextDesc = document.getElementById('ad-text-desc');
+			const adTextBtn = document.getElementById('ad-text-btn');
+			const adVisitBtn = document.getElementById('ad-visit-btn');
+			const adSkipBtn = document.getElementById('ad-skip-btn');
+			const adSkipText = document.getElementById('ad-skip-text');
+			const adTimerBadge = document.getElementById('ad-timer-badge');
+			const adCounterBadge = document.getElementById('ad-counter-badge');
+			const adProgressBar = document.getElementById('ad-progress-bar');
+
+			adVideoPlayer.classList.add('hidden');
+			adBannerContainer.classList.add('hidden');
+			adTextContainer.classList.add('hidden');
+			adVideoPlayer.pause();
+			adVideoPlayer.removeAttribute('src');
+			adVideoPlayer.load();
+
+			adVisitBtn.href = currentAd.link || '#';
+			adCounterBadge.innerText = `Ad ${index + 1} of ${TOTAL_ADS_PER_VIEW}`;
+			adTimerBadge.innerText = currentAd.type.toUpperCase();
+			adProgressBar.style.width = '0%';
+
+			adCountdown = 5;
+			adSkipBtn.disabled = true;
+			adSkipBtn.className = "px-4 py-2 rounded-full bg-black/60 text-zinc-500 font-semibold text-xs border border-white/10 backdrop-blur-xl transition-all cursor-not-allowed shadow-2xl flex items-center gap-2";
+			adSkipText.innerText = `Skip in ${adCountdown}s`;
+
+			if (currentAd.type === 'video') {
+				adVideoPlayer.classList.remove('hidden');
+				adVideoPlayer.src = getUncachedUrl(currentAd.url);
+				adVideoPlayer.muted = true;
+				adVideoPlayer.play().catch(e => console.warn("Ad video autoplay blocked:", e));
+			} else if (currentAd.type === 'image') {
+				adBannerContainer.classList.remove('hidden');
+				adBannerImg.src = getUncachedUrl(currentAd.src);
+			} else if (currentAd.type === 'text') {
+				adTextContainer.classList.remove('hidden');
+				adTextTitle.innerText = currentAd.title || '';
+				adTextDesc.innerText = currentAd.description || '';
+				adTextBtn.href = currentAd.link || '#';
+				adTextBtn.querySelector('span').innerText = currentAd.buttonText || 'Visit Sponsor';
+			}
+
+			clearInterval(currentAdTimer);
+			const totalSeconds = 5;
+			let elapsed = 0;
+
+			currentAdTimer = setInterval(() => {
+				elapsed += 0.2;
+				adProgressBar.style.width = `${Math.min((elapsed / totalSeconds) * 100, 100)}%`;
+
+				const remaining = Math.ceil(totalSeconds - elapsed);
+				if (remaining > 0) {
+					adSkipText.innerText = `Skip in ${remaining}s`;
+				} else {
+					clearInterval(currentAdTimer);
+					adSkipBtn.disabled = false;
+					adSkipBtn.className = "px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-black font-bold text-xs shadow-2xl transition-all cursor-pointer flex items-center gap-1.5 transform hover:scale-105 active:scale-95";
+					const isLastAd = (currentAdIndex === currentAdQueue.length - 1);
+					adSkipText.innerHTML = isLastAd 
+						? `<span>Watch Content</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>`
+						: `<span>Skip Ad</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>`;
+					
+					if (currentAd.type !== 'video') {
+						setTimeout(() => { if (isAdPlaying && currentAdIndex === index) nextAd(); }, 3500);
+					}
+				}
+			}, 200);
+		}
+
+		function nextAd() {
+			clearInterval(currentAdTimer);
+			currentAdIndex++;
+			if (currentAdIndex < currentAdQueue.length) {
+				displayAdInQueue(currentAdIndex);
+			} else {
+				finishAdsSequence();
+			}
+		}
+
+		function skipAd() {
+			nextAd();
+		}
+
+		function finishAdsSequence() {
+			clearInterval(currentAdTimer);
+			isAdPlaying = false;
+
+			const adOverlay = document.getElementById('ads-overlay');
+			const adVideoPlayer = document.getElementById('ad-video-player');
+			
+			adVideoPlayer.onended = null;
+			adVideoPlayer.onerror = null;
+			adVideoPlayer.pause();
+			adVideoPlayer.removeAttribute('src');
+			adVideoPlayer.load();
+			adOverlay.classList.add('hidden');
+
+			if (pendingMediaPlayback) {
+				const callback = pendingMediaPlayback;
+				pendingMediaPlayback = null;
+				callback();
+			}
+		}
+
+		function startPreparedVideo() {
+			if (!preparedPlayUrl) {
+				showStatusOverlay('Video Source Not Found', 'Unable to connect to stream', false, true);
+				return;
+			}
+
+			const overlay = document.getElementById('video-status-overlay');
+			const embedContainer = document.getElementById('embed-player-container');
+			const stdPlayer = document.getElementById('std-player');
+
+			if (preparedStreamType === 'youtube') {
+				if (!preparedVideoId) {
+					showStatusOverlay('Invalid YouTube Link', 'Try switching to the backup server', false, true);
+					return;
+				}
+				embedContainer.innerHTML = `<iframe class="w-full h-full border-0" src="https://www.youtube.com/embed/${preparedVideoId}?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+				setTimeout(() => {
+					overlay.classList.add('opacity-0', 'pointer-events-none');
+				}, 800);
+				return;
+			}
+
+			if (preparedStreamType === 'iframe') {
+				embedContainer.innerHTML = `<iframe class="w-full h-full border-0" src="${preparedPlayUrl}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+				setTimeout(() => {
+					overlay.classList.add('opacity-0', 'pointer-events-none');
+				}, 1000);
+				return;
+			}
+
+			const targetUrl = getUncachedUrl(preparedPlayUrl);
+			const progKey = STATE.currentPlayingItem ? `${STATE.currentPlayingItem.id}_${STATE.currentEpisodeIndex}` : null;
+			const savedProgress = progKey ? STATE.progressMap[progKey] : null;
+
+			stdPlayer.ontimeupdate = () => {
+				if (progKey && stdPlayer.duration && !isNaN(stdPlayer.duration)) {
+					STATE.progressMap[progKey] = {
+						time: stdPlayer.currentTime,
+						duration: stdPlayer.duration
+					};
+					if (Math.floor(stdPlayer.currentTime) % 5 === 0) {
+						saveToStorage(STORAGE_KEYS.PROGRESS, STATE.progressMap);
+					}
+				}
+			};
+
+			stdPlayer.onended = () => {
+				if (progKey) {
+					delete STATE.progressMap[progKey];
+					saveToStorage(STORAGE_KEYS.PROGRESS, STATE.progressMap);
+				}
+				const autoNextCheckbox = document.getElementById('auto-next-toggle');
+				const item = STATE.currentPlayingItem;
+				if (autoNextCheckbox && autoNextCheckbox.checked && item && item.episodes && STATE.currentEpisodeIndex + 1 < item.episodes.length) {
+					const nextIdx = STATE.currentEpisodeIndex + 1;
+					const epList = document.getElementById('vm-episodes');
+					showToast(`Playing next: ${item.episodes[nextIdx].name}`);
+					playEpisodeByIndex(nextIdx, epList ? epList.children[nextIdx] : null, true);
+				}
+			};
+
+			const applyResumeTime = () => {
+				if (savedProgress && savedProgress.time > 5 && stdPlayer.duration && savedProgress.time < stdPlayer.duration - 15) {
+					try {
+						stdPlayer.currentTime = savedProgress.time;
+					} catch (e) {}
+				}
+			};
+
+			if (preparedStreamType === 'hls') {
+				if (window.Hls && Hls.isSupported()) {
+					hlsInstance = new Hls({
+						enableWorker: true,
+						lowLatencyMode: false,
+						backBufferLength: 60
+					});
+					hlsInstance.loadSource(targetUrl);
+					hlsInstance.attachMedia(stdPlayer);
+
+					hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+						applyResumeTime();
+						overlay.classList.add('opacity-0', 'pointer-events-none');
+						stdPlayer.play().catch(() => {});
+					});
+
+					hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+						if (data.fatal) {
+							handlePlaybackFailure();
+						}
+					});
+				} else if (stdPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+					stdPlayer.src = targetUrl;
+					stdPlayer.onloadedmetadata = () => {
+						applyResumeTime();
+						overlay.classList.add('opacity-0', 'pointer-events-none');
+						stdPlayer.play().catch(() => {});
+					};
+					stdPlayer.onerror = () => handlePlaybackFailure();
+				} else {
+					showStatusOverlay('Format Not Supported', 'Please open in a modern web browser', false, true);
+				}
+			} else {
+				stdPlayer.onloadedmetadata = () => {
+					applyResumeTime();
+				};
+				stdPlayer.oncanplay = () => {
+					overlay.classList.add('opacity-0', 'pointer-events-none');
+					stdPlayer.play().catch(() => {});
+				};
+				stdPlayer.onerror = () => {
+					handlePlaybackFailure();
+				};
+				stdPlayer.src = targetUrl;
+				stdPlayer.load();
+			}
+		}
+
+		function handlePlaybackFailure() {
+			const item = STATE.currentPlayingItem;
+			if (!item) return;
+
+			const ep = (item.episodes && item.episodes[STATE.currentEpisodeIndex])
+				? item.episodes[STATE.currentEpisodeIndex]
+				: { backupUrl: item.backupUrl };
+			const backup = ep.backupUrl || item.backupUrl;
+
+			if (!STATE.hasTriedFallback && backup && STATE.activeServer === 'primary') {
+				STATE.hasTriedFallback = true;
+				STATE.activeServer = 'backup';
+				updateServerUI();
+				showToast('Server 1 unavailable. Switching to Server 2...');
+				prepareStream(backup);
+				startPreparedVideo();
+			} else {
+				showStatusOverlay('Unable to Connect Stream', 'The link may have expired or the server is unresponsive', false, true);
+			}
+		}
+
+		function showStatusOverlay(mainText, subText, showSpinner = true, showRetry = false) {
+			const overlay = document.getElementById('video-status-overlay');
+			const spinner = document.getElementById('status-spinner');
+			const mainEl = document.getElementById('status-main-text');
+			const subEl = document.getElementById('status-sub-text');
+			const retryBtn = document.getElementById('status-retry-btn');
+
+			if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+			if (spinner) spinner.style.display = showSpinner ? 'flex' : 'none';
+			if (mainEl) mainEl.innerText = mainText;
+			if (subEl) subEl.innerText = subText;
+			if (retryBtn) {
+				if (showRetry) retryBtn.classList.remove('hidden');
+				else retryBtn.classList.add('hidden');
+			}
+		}
+
+		function cleanupPlayers() {
+			if (hlsInstance) {
+				try {
+					hlsInstance.destroy();
+				} catch (e) {}
+				hlsInstance = null;
+			}
+			const embedContainer = document.getElementById('embed-player-container');
+			if (embedContainer) embedContainer.innerHTML = '';
+
+			const stdPlayer = document.getElementById('std-player');
+			if (stdPlayer) {
+				stdPlayer.oncanplay = null;
+				stdPlayer.onloadedmetadata = null;
+				stdPlayer.ontimeupdate = null;
+				stdPlayer.onended = null;
+				stdPlayer.onerror = null;
+				stdPlayer.pause();
+				stdPlayer.removeAttribute('src');
+				stdPlayer.load();
+			}
+		}
+
+		function closeVideo() {
+			clearInterval(currentAdTimer);
+			isAdPlaying = false;
+			pendingMediaPlayback = null;
+			currentAdQueue = [];
+			currentAdIndex = 0;
+			preparedPlayUrl = null;
+
+			const adOverlay = document.getElementById('ads-overlay');
+			const adVideoPlayer = document.getElementById('ad-video-player');
+			if (adOverlay) adOverlay.classList.add('hidden');
+			if (adVideoPlayer) {
+				adVideoPlayer.onended = null;
+				adVideoPlayer.onerror = null;
+				adVideoPlayer.pause();
+				adVideoPlayer.removeAttribute('src');
+				adVideoPlayer.load();
+			}
+
+			const modal = document.getElementById('video-modal');
+			if (modal) modal.classList.remove('active');
+			document.body.style.overflow = '';
+			
+			cleanupPlayers();
+			STATE.currentPlayingItem = null;
+			renderContinueWatching();
+		}
+
+		// ========== Global Keyboard Shortcuts ==========
+		document.addEventListener('keydown', (e) => {
+			if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && !SD_STATE.isOpen && !activeTVChannel && !STATE.currentPlayingItem) {
+				e.preventDefault();
+				const searchInput = document.getElementById('main-search');
+				if (searchInput) searchInput.focus();
+				return;
+			}
+
+			if (e.key === 'Escape') {
+				const epgModal = document.getElementById('epg-modal');
+				if (epgModal && !epgModal.classList.contains('hidden')) {
+					toggleEPGModal();
+					return;
+				}
+				if (activeTVChannel) {
+					closeTV();
+					return;
+				}
+				const sdDrawer = document.getElementById('sd-episode-drawer');
+				if (SD_STATE.isOpen && sdDrawer && !sdDrawer.classList.contains('translate-y-full')) {
+					toggleShortDramaDrawer(false);
+					return;
+				}
+				if (SD_STATE.isOpen) {
+					closeShortDramaPlayer();
+					return;
+				}
+				const modal = document.getElementById('video-modal');
+				if (modal && modal.classList.contains('active')) {
+					closeVideo();
+				}
+			}
+
+			// Live TV Keyboard Shortcuts
+			if (activeTVChannel) {
+				if (e.key === 'ArrowLeft') switchChannelByOffset(-1);
+				if (e.key === 'ArrowRight') switchChannelByOffset(1);
+				if (e.key.toLowerCase() === 'm') document.getElementById('tvMuteBtn').click();
+				if (e.key.toLowerCase() === 'f') toggleTVFullscreen();
+			}
+
+			// Short Drama Keyboard Shortcuts
+			if (SD_STATE.isOpen) {
+				if (e.key === 'ArrowDown') {
+					e.preventDefault();
+					nextShortDramaEpisode();
+				} else if (e.key === 'ArrowUp') {
+					e.preventDefault();
+					prevShortDramaEpisode();
+				}
+			}
+		});
+
+		// ========== Initialization ==========
+		document.addEventListener('DOMContentLoaded', () => {
+			renderTVSubCategories();
+			renderHeroSkeleton();
+			renderGridSkeleton(12);
+			initTVSystem();
+			startLiveClock();
+
+			// Header dynamic scroll shadow
+			const mainContainer = document.getElementById('main-container');
+			const mainHeader = document.getElementById('main-header');
+			if (mainContainer && mainHeader) {
+				mainContainer.addEventListener('scroll', () => {
+					if (mainContainer.scrollTop > 12) mainHeader.classList.add('scrolled');
+					else mainHeader.classList.remove('scrolled');
+				}, { passive: true });
+			}
+
+			// Periodically update Live TV program progress bars every 30s
+			tvCardRefreshInterval = setInterval(() => {
+				if (!activeTVChannel && !SD_STATE.isOpen && !STATE.currentPlayingItem) {
+					renderTVChannels();
+				}
+			}, 30000);
+
+			setTimeout(() => {
+				initHeroSlider();
+				renderGrid(false);
+			}, 260);
+		});
+	</script>
+</body>
+</html>
